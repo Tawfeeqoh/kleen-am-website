@@ -1,0 +1,116 @@
+{
+  "currency": "NGN",
+  "currencySymbol": "₦",
+  "deepCleaning": {
+    "approved": true,
+    "basis": "property size, per visit",
+    "label": "Deep Cleaning",
+    "note": "No 4-bedroom deep cleaning rate has been set. Do not invent one; ask for a quote.",
+    "rates": [
+      {
+        "approved": true,
+        "key": "1bed",
+        "price": 30000,
+        "property": "1 Bedroom"
+      },
+      {
+        "approved": true,
+        "key": "2bed",
+        "price": 40000,
+        "property": "2 Bedrooms"
+      },
+      {
+        "approved": true,
+        "key": "3bed",
+        "price": 55000,
+        "property": "3 Bedrooms"
+      }
+    ]
+  },
+  "homeCleaning": {
+    "approved": true,
+    "basis": "property size, per single visit",
+    "label": "Regular Home Cleaning",
+    "rates": [
+      {
+        "approved": true,
+        "key": "studio",
+        "price": 10000,
+        "property": "Studio / Self-contained"
+      },
+      {
+        "approved": true,
+        "key": "1bed",
+        "price": 15000,
+        "property": "1 Bedroom"
+      },
+      {
+        "approved": true,
+        "key": "2bed",
+        "price": 22000,
+        "property": "2 Bedrooms"
+      },
+      {
+        "approved": true,
+        "key": "3bed",
+        "price": 30000,
+        "property": "3 Bedrooms"
+      },
+      {
+        "approved": true,
+        "key": "4bed",
+        "price": 40000,
+        "property": "4 Bedrooms"
+      }
+    ],
+    "recurring": [
+      {
+        "approved": true,
+        "discountPercent": 0,
+        "name": "Home Essential",
+        "pricing": "4 x single-visit rate",
+        "visitsPerMonth": 4,
+        "visitsPerWeek": 1
+      },
+      {
+        "approved": true,
+        "discountConfigurableUpTo": 5,
+        "discountPercent": 5,
+        "name": "Home Plus",
+        "pricing": "8 x single-visit rate, less discount",
+        "visitsPerMonth": 8,
+        "visitsPerWeek": 2
+      },
+      {
+        "approved": true,
+        "discountPercent": null,
+        "name": "Home Complete",
+        "pricing": "Custom quotation",
+        "visitsPerMonth": 12,
+        "visitsPerWeek": 3
+      }
+    ]
+  },
+  "moveInMoveOut": {
+    "approved": false,
+    "basis": "Property type and size",
+    "label": "Move-in / Move-out Cleaning",
+    "note": "DRAFT ONLY - no rates are approved for public display and no draft figures are stored in this public file. The website must show 'price depends on property type and size, request a quote' until the owner approves rates in writing. Draft figures, if any, are held offline by the owner only.",
+    "rates": []
+  },
+  "note": "Single source of truth for public prices. Only rates with approved:true may be rendered on the website. Draft rates (approved:false) are stored here for owner review only and must never be rendered publicly.",
+  "officeCleaning": {
+    "approved": true,
+    "basis": "Custom quotation only, based on premises and requirements",
+    "label": "Office Cleaning",
+    "note": "No fixed commercial rates. Every office quote is prepared after we understand the space and what is needed.",
+    "rates": []
+  },
+  "upholsteryCleaning": {
+    "approved": true,
+    "basis": "Furniture quantity and seating configuration. Never bedroom count.",
+    "label": "Upholstery Cleaning",
+    "note": "No fixed upholstery prices are published. Price is quoted from the furniture list in the booking (single-seater, 2-seater, 3-seater, larger/sectional, other upholstered furniture). Competitor research is NOT our price and must never be published.",
+    "rates": []
+  }
+}

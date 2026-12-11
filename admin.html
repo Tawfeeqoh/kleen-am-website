@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Booking Review | KLEEN AM! (Owner Only)</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito:wght@400;700&display=swap" rel="stylesheet"></head>
+<body><header class="site-header"><div class="container header-inner">
+<a class="logo" href="index.html"><span class="word"><span>KLEEN AM!</span><small>CLEANING SERVICES</small></span></a>
+<span style="color:#fff;font-weight:700">Owner booking review</span></div></header>
+<main class="section"><div class="container">
+<h1>Booking requests</h1>
+<div class="note"><strong>Important:</strong> this page reads bookings stored in <strong>this browser only</strong> (localStorage). Bookings sent from another phone or browser will not appear here. Once Supabase is connected (see README and supabase/schema.sql), bookings are stored centrally and this page should be replaced by a Supabase-backed admin view with owner sign-in. Do not share this page publicly; it is not linked in the main navigation and is excluded from the sitemap.</div>
+<div class="toolbar">
+<input type="search" id="q" placeholder="Search name, phone, reference, area..." style="flex:1;min-width:220px">
+<select id="statusFilter"><option value="">All statuses</option><option>Received</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select>
+<select id="serviceFilter"><option value="">All services</option><option value="home">Home Cleaning</option><option value="office">Office Cleaning</option><option value="deep">Deep Cleaning</option><option value="upholstery">Upholstery Cleaning</option><option value="move">Move-in / Move-out</option></select>
+<button class="btn dark small" id="exportCsv" type="button">Export CSV</button>
+<button class="btn small" id="clearBtn" type="button">Clear test data</button>
+</div>
+<p id="count"></p>
+<div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>Reference</th><th>Received</th><th>Name</th><th>Phone</th><th>Email</th><th>Service</th><th>Area</th><th>Date / Time</th><th>Details / Notes</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p style="margin-top:1rem"><a href="index.html">&larr; Back to website</a></p>
+</div></main>
+<script>
+var KEY='kleenam_bookings_v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function save(l){localStorage.setItem(KEY,JSON.stringify(l))}
+function render(){
+ var q=(document.getElementById('q').value||'').toLowerCase(), sf=document.getElementById('statusFilter').value, sv=document.getElementById('serviceFilter').value;
+ var list=load().slice().sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at)});
+ var filtered=list.filter(function(b){return (!sf||b.status===sf)&&(!sv||b.service===sv)&&(!q||(b.name+' '+b.phone+' '+b.reference+' '+b.area+' '+b.email).toLowerCase().includes(q))});
+ document.getElementById('count').textContent=filtered.length+' booking(s) shown, '+list.length+' stored in this browser.';
+ document.getElementById('rows').innerHTML=filtered.map(function(b,i){
+  var idx=list.indexOf(b);
+  return '<tr><td><strong>'+b.reference+'</strong></td><td>'+new Date(b.created_at).toLocaleString()+'</td><td>'+esc(b.name)+'</td><td><a href="tel:'+esc(b.phone)+'">'+esc(b.phone)+'</a></td><td>'+esc(b.email||'')+'</td><td>'+esc(b.service)+'</td><td>'+esc(b.area)+'</td><td>'+esc(b.date||'')+' '+esc(b.time||'')+'</td><td>'+esc(b.details||'')+(b.notes?'<br><em>'+esc(b.notes)+'</em>':'')+'</td><td><select data-idx="'+idx+'" class="statusSel"><option'+(b.status==='Received'?' selected':'')+'>Received</option><option'+(b.status==='Confirmed'?' selected':'')+'>Confirmed</option><option'+(b.status==='Completed'?' selected':'')+'>Completed</option><option'+(b.status==='Cancelled'?' selected':'')+'>Cancelled</option></select></td></tr>';
+ }).join('')||'<tr><td colspan="10">No bookings yet in this browser.</td></tr>';
+ document.querySelectorAll('.statusSel').forEach(function(s){s.addEventListener('change',function(){var l=load();l[+s.dataset.idx].status=s.value;save(l);render();})});
+}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+['q','statusFilter','serviceFilter'].forEach(function(id){document.getElementById(id).addEventListener('input',render);document.getElementById(id).addEventListener('change',render)});
+document.getElementById('exportCsv').addEventListener('click',function(){
+ var l=load(); if(!l.length){alert('No bookings to export.');return}
+ var head=['reference','created_at','name','phone','email','service','area','date','time','details','notes','status'];
+ var csv=[head.join(',')].concat(l.map(function(b){return head.map(function(h){return '"'+String(b[h]||'').replace(/"/g,'""')+'"'}).join(',')})).join('\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='kleen-am-bookings.csv';a.click();
+});
+document.getElementById('clearBtn').addEventListener('click',function(){if(confirm('Delete all bookings stored in this browser?')){localStorage.removeItem(KEY);render()}});
+render();
+</script></body></html>
