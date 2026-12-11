@@ -194,7 +194,7 @@ services_body = (
 )
 write_page("services.html", "Cleaning Services in Ibadan | KLEEN AM! Home, Office, Deep & Sofa Cleaning",
  "All KLEEN AM! cleaning services in Ibadan: regular home cleaning, office cleaning, deep cleaning, upholstery cleaning and move-in / move-out cleaning.",
- BASE + "/services.html", "services.html", services_body)
+ BASE + "/services", "services.html", services_body)
 
 # ---------------- SERVICE PAGE TEMPLATE ----------------
 def service_page(fname, title, desc, canonical, label, h1, lead, img, alt, intro, included, pricing_html, faq, service_name, service_desc):
@@ -225,7 +225,7 @@ def service_page(fname, title, desc, canonical, label, h1, lead, img, alt, intro
 service_page("home-cleaning.html",
  "Home Cleaning in Ibadan | Regular House Cleaning Prices | KLEEN AM!",
  "Regular home cleaning in Ibadan from ₦10,000 for a studio, ₦15,000 for 1 bedroom, ₦22,000 for 2 bedrooms, ₦30,000 for 3 bedrooms and ₦40,000 for 4 bedrooms. Book online or call +234 907 982 4891.",
- BASE + "/home-cleaning.html", "Home Cleaning", "Home <span class=\"lime\">Cleaning</span>",
+ BASE + "/home-cleaning", "Home Cleaning", "Home <span class=\"lime\">Cleaning</span>",
  "A fresher, cleaner home for you and your family.",
  "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&q=80&auto=format&fit=crop", "A KLEEN AM cleaner wiping a table in a living room in Ibadan",
  "Our home cleaning service is designed to keep your living space fresh, tidy and healthy. From dusting and mopping to detailed cleaning, we handle the work so you can enjoy a cleaner, more comfortable home. This is routine cleaning for homes that are already lived in and looked after, not a one-off heavy clean. If your place has not been cleaned in a long time, look at Deep Cleaning instead.",
@@ -246,7 +246,7 @@ service_page("home-cleaning.html",
 service_page("office-cleaning.html",
  "Office Cleaning in Ibadan | Commercial Cleaning | KLEEN AM!",
  "Office cleaning in Ibadan for desks, floors, common areas, washrooms and waste disposal. Priced by custom quotation, based on your premises and requirements.",
- BASE + "/office-cleaning.html", "Office Cleaning", "Office <span class=\"lime\">Cleaning</span>",
+ BASE + "/office-cleaning", "Office Cleaning", "Office <span class=\"lime\">Cleaning</span>",
  "A clean workspace. A more productive you.",
  "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80&auto=format&fit=crop", "A KLEEN AM cleaner wiping a desk in a bright office in Ibadan",
  "Our office cleaning service is designed to keep your workspace fresh, hygienic and professional. We handle the cleaning, so you can focus on what matters. Whether it is a small office, a shop or a larger workspace, we agree the scope and the price with you first.",
@@ -262,7 +262,7 @@ service_page("office-cleaning.html",
 service_page("deep-cleaning.html",
  "Deep Cleaning in Ibadan | Intensive House Cleaning Prices | KLEEN AM!",
  "Deep cleaning in Ibadan: 1 bedroom ₦30,000, 2 bedrooms ₦40,000, 3 bedrooms ₦55,000. Intensive kitchen and bathroom cleaning, hard-to-reach areas and detailed surfaces.",
- BASE + "/deep-cleaning.html", "Deep Cleaning", "Deep <span class=\"lime\">Cleaning</span>",
+ BASE + "/deep-cleaning", "Deep Cleaning", "Deep <span class=\"lime\">Cleaning</span>",
  "A deeper clean for a healthier, fresher space.",
  "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=1200&q=80&auto=format&fit=crop", "Deep cleaning a home in Ibadan, wiping surfaces thoroughly",
  "Our Deep Cleaning service goes beyond the surface. We remove built-up dirt, bacteria and hidden grime, giving your space a truly fresh start. Choose deep cleaning when your home has not had a proper clean in a while, after renovation or dust build-up, or before a new season. It is not the same as regular cleaning, it takes longer and it goes further.",
@@ -280,7 +280,7 @@ service_page("deep-cleaning.html",
 service_page("upholstery-cleaning.html",
  "Sofa & Upholstery Cleaning in Ibadan | KLEEN AM!",
  "Sofa and upholstery cleaning in Ibadan for single-seaters, 2-seaters, 3-seaters, larger and sectional sofas, chairs and mattresses. Priced by your furniture, by quote.",
- BASE + "/upholstery-cleaning.html", "Upholstery Cleaning", "Upholstery <span class=\"lime\">Cleaning</span>",
+ BASE + "/upholstery-cleaning", "Upholstery Cleaning", "Upholstery <span class=\"lime\">Cleaning</span>",
  "Refresh your furniture. Enjoy a cleaner, healthier home.",
  "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=80&auto=format&fit=crop", "Upholstery cleaning a grey fabric sofa in Ibadan",
  "Our upholstery cleaning service removes dirt, stains and allergens from your sofas, chairs and other upholstered furniture, leaving them fresh, soft and long-lasting. If your sofa has seen better days, if there are stains the children or visitors left behind, or if the dust is starting to bother you, this is the service for it.",
@@ -302,7 +302,7 @@ service_page("upholstery-cleaning.html",
 service_page("move-in-move-out.html",
  "Move-in & Move-out Cleaning in Ibadan | KLEEN AM!",
  "Move-in and move-out cleaning in Ibadan. A proper clean before you move into a new place, or after you move out. Price depends on property type and size, request a quote.",
- BASE + "/move-in-move-out.html", "Move-in / Move-out Cleaning", "Move-in /<br><span class=\"lime\">Move-out Cleaning</span>",
+ BASE + "/move-in-move-out", "Move-in / Move-out Cleaning", "Move-in /<br><span class=\"lime\">Move-out Cleaning</span>",
  "Moving in, or moving out? Start clean, or leave it clean.",
  "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&q=80&auto=format&fit=crop", "A clean empty bedroom ready for moving in, Ibadan",
  "Moving is stressful enough without cleaning on top of it. Our move-in / move-out cleaning gives a new place a proper clean before you settle in, or leaves the place you are leaving in good shape. This is different from regular cleaning and from deep cleaning: it covers the whole empty space, including the areas you only see properly when the furniture is gone.",
@@ -345,7 +345,7 @@ about_body = (
 )
 write_page("about.html", "About KLEEN AM! | Cleaning Service in Ibadan, Oyo State",
  "About KLEEN AM! Cleaning Services in Ibadan: a professional cleaning service built on trust, driven by care. Home, office, deep and upholstery cleaning.",
- BASE + "/about.html", "about.html", about_body)
+ BASE + "/about", "about.html", about_body)
 
 # ---------------- CONTACT ----------------
 contact_body = (
@@ -374,7 +374,7 @@ contact_body = (
 )
 write_page("contact.html", "Contact KLEEN AM! Cleaning Services in Ibadan | +234 907 982 4891",
  "Contact KLEEN AM! Cleaning Services in Ibadan: call or WhatsApp +234 907 982 4891, email contact@kleenam.name.ng, or send an enquiry. Serving homes and businesses across Ibadan.",
- BASE + "/contact.html", "contact.html", contact_body, scripts='<script src="assets/js/booking.js"></script>')
+ BASE + "/contact", "contact.html", contact_body, scripts='<script src="assets/js/booking.js"></script>')
 
 # ---------------- BOOKING ----------------
 booking_body = (
@@ -434,7 +434,7 @@ booking_body = (
 )
 write_page("booking.html", "Book a Cleaning in Ibadan | KLEEN AM! Booking",
  "Book a cleaning in Ibadan with KLEEN AM!: home, office, deep, upholstery or move-in / move-out cleaning. Choose your service, date and time, and we will confirm by phone or WhatsApp.",
- BASE + "/booking.html", "booking.html", booking_body,
+ BASE + "/booking", "booking.html", booking_body,
  scripts='<script src="assets/js/supabase-config.js"></script><script src="assets/js/booking.js"></script>')
 
 # Fix booking conditional field IDs: deep/move/home share fPropertyType etc.

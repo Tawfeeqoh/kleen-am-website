@@ -22,7 +22,7 @@
 
 ## Booking process
 
-- Book at https://kleenam.name.ng/booking.html with full name, phone, email, service, area in Ibadan, preferred date and time, and any instructions.
+- Book at https://kleenam.name.ng/booking with full name, phone, email, service, area in Ibadan, preferred date and time, and any instructions.
 - A submitted request is received, not confirmed. KLEEN AM confirms by phone or WhatsApp.
 - Booking reference format: KLN-YYYY-XXXXXX.
 - Customers can also book via WhatsApp: https://wa.me/2349079824891
@@ -30,15 +30,15 @@
 ## Pages
 
 - Home: https://kleenam.name.ng/
-- Services overview: https://kleenam.name.ng/services.html
-- Home Cleaning: https://kleenam.name.ng/home-cleaning.html
-- Office Cleaning: https://kleenam.name.ng/office-cleaning.html
-- Deep Cleaning: https://kleenam.name.ng/deep-cleaning.html
-- Upholstery Cleaning: https://kleenam.name.ng/upholstery-cleaning.html
-- Move-in / Move-out Cleaning: https://kleenam.name.ng/move-in-move-out.html
-- About: https://kleenam.name.ng/about.html
-- Contact: https://kleenam.name.ng/contact.html
-- Booking: https://kleenam.name.ng/booking.html
+- Services overview: https://kleenam.name.ng/services
+- Home Cleaning: https://kleenam.name.ng/home-cleaning
+- Office Cleaning: https://kleenam.name.ng/office-cleaning
+- Deep Cleaning: https://kleenam.name.ng/deep-cleaning
+- Upholstery Cleaning: https://kleenam.name.ng/upholstery-cleaning
+- Move-in / Move-out Cleaning: https://kleenam.name.ng/move-in-move-out
+- About: https://kleenam.name.ng/about
+- Contact: https://kleenam.name.ng/contact
+- Booking: https://kleenam.name.ng/booking
 
 ## What KLEEN AM does not claim
 
