@@ -195,3 +195,119 @@ details p{margin-top:.6rem;color:var(--muted)}
  .section{padding:2.6rem 0}
  .btn{padding:.85rem 1.2rem}
 }
+
+/* ---- Design fix 11 Dec 2026: match the supplied UI screens ---- */
+.hero-rule{width:64px;height:4px;background:var(--lime);margin-top:1.6rem}
+.hero-copy h1{font-size:clamp(2.6rem,5vw,4.4rem)}
+/* Slim footer (screens) */
+.site-footer{padding:1.6rem 0 1.2rem}
+.footer-row{display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.footer-row .logo{flex:none}
+.footer-brand{display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.footer-nav{display:flex;gap:1.4rem;flex-wrap:wrap}
+.footer-nav a{color:#fff;text-decoration:none;font-weight:700;margin:0;display:inline}
+.footer-place{color:#d7e8dd}
+.footer-phone{margin-left:auto;color:#fff;font-weight:800;text-decoration:none;font-family:'Montserrat';font-size:1.05rem;white-space:nowrap}
+.footer-copy{margin-top:1.2rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.18);color:#a9c4b4;font-size:.88rem;text-align:center}
+/* Homepage two-panel split */
+.home-split{display:grid;grid-template-columns:1.6fr 1fr;gap:1.4rem;align-items:stretch}
+.home-price-panel{border-radius:var(--radius);padding:2.4rem;display:flex;flex-direction:column;justify-content:center}
+.home-price-panel h3{font-size:1.7rem}
+.home-price-panel p{margin-top:.6rem}
+/* Service detail 3-part body */
+.svc-body{display:grid;grid-template-columns:1fr 1.15fr .85fr;gap:2rem;align-items:start}
+.svc-photo{width:100%;border-radius:var(--radius);object-fit:cover;aspect-ratio:4/3}
+.svc-photo-stack img{width:100%;border-radius:var(--radius);object-fit:cover}
+.svc-photo-main{aspect-ratio:4/3}
+.svc-photo-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.8rem}
+.svc-photo-row img{aspect-ratio:1/1}
+.why-panel{border-radius:var(--radius);padding:1.6rem}
+.why-panel h3{font-size:1.2rem;margin-bottom:.4rem}
+.why-panel .btn{margin-top:1rem}
+.bottom-band{background:var(--green);color:#fff;padding:2.4rem 0}
+.bottom-band-inner{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
+.band-text{flex:1;min-width:260px;display:flex;align-items:center;gap:1rem}
+.band-text strong{font-family:'Montserrat';font-size:1.3rem;color:#fff;display:block}
+.band-text p{color:#d7e8dd;margin:0}
+.band-ic{font-size:2rem;flex:none}
+.band-leaf{font-size:2.2rem;flex:none}
+.band-tagline{font-family:'Segoe Script','Brush Script MT',cursive;font-size:1.4rem;color:var(--lime);margin:0}
+.band-phone{font-family:'Montserrat';font-weight:800;color:#fff;font-size:1.2rem;text-decoration:none;white-space:nowrap}
+.band-phone:hover{color:var(--lime)}
+/* Booking white card */
+.booking-section{background:#f4f7f4;padding:3rem 0 4rem}
+.booking-card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(6,61,38,.12);padding:2rem}
+.booking-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:2rem;align-items:start}
+.booking-why{border-radius:var(--radius);padding:1.6rem}
+.booking-panel{border-radius:var(--radius);padding:1.6rem;margin-top:1.2rem}
+.step-title{font-size:1.3rem;margin-top:1.8rem;display:flex;align-items:center;gap:.6rem}
+.step-title:first-child{margin-top:.4rem}
+.step-ic{font-size:1.3rem}
+.step-sub{color:var(--muted);margin:.2rem 0 .8rem}
+.subhead{font-size:1.1rem;margin-top:1.6rem}
+.size-input{display:flex;align-items:center;gap:.6rem}
+.size-input input{flex:1}
+.size-input span{font-weight:800;color:var(--muted);white-space:nowrap}
+.svc-select-wrap{display:none}
+.booking-trust{display:none}
+.service-pick button{position:relative}
+.service-pick button.selected::after{content:"\2713";position:absolute;top:6px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+/* Services overview panels */
+.trusted-panel{border-radius:var(--radius);padding:1.8rem}
+.trusted-panel h3{color:#fff}
+.trusted-panel p{color:#d7e8dd}
+.trust-shield{font-size:2rem}
+.ready-band{background:var(--lime);padding:2.2rem 0}
+.ready-band-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.ready-text{display:flex;align-items:center;gap:1rem}
+.ready-ic{font-size:2rem}
+.ready-text h3{margin:0}
+.ready-text p{margin:0;color:var(--green-deep)}
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;align-items:start}
+.about-team{width:100%;border-radius:var(--radius);object-fit:cover;aspect-ratio:4/3}
+.about-band{background:var(--green);color:#fff;padding:2.6rem 0}
+.about-band-inner{display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.about-band h2{color:#fff}
+.about-band p{color:#d7e8dd}
+.about-leaf{font-size:2.4rem}
+.about-band-logo{margin-left:auto}
+.about-band-logo svg{width:64px;height:64px}
+.trust-strip{background:#f4f7f4;padding:1.4rem 0}
+.trust-strip-inner{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-weight:700}
+/* Contact */
+.follow-title{margin-top:1.4rem}
+.follow-us{display:flex;gap:.7rem;margin-top:.6rem}
+.follow-us a{width:44px;height:44px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center}
+.follow-us svg{width:22px;height:22px}
+.map-band{padding:0 0 4rem}
+.map-band-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:1.4rem}
+.map-card{position:relative;border-radius:var(--radius);overflow:hidden;min-height:220px}
+.map-card svg{width:100%;height:100%;position:absolute;inset:0}
+.map-pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:999px;padding:.5rem 1rem;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.2);white-space:nowrap}
+.map-cta{background:var(--green);color:#fff;border-radius:var(--radius);padding:2rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.8rem}
+.map-cta h2{color:#fff}
+.map-cta p{color:#d7e8dd}
+@media(max-width:900px){
+ .home-split{grid-template-columns:1fr}
+ .svc-body{grid-template-columns:1fr}
+ .about-grid{grid-template-columns:1fr}
+ .map-band-inner{grid-template-columns:1fr}
+ .booking-grid{grid-template-columns:1fr}
+ .booking-why{display:none}
+ .footer-phone{margin-left:0}
+}
+@media(max-width:560px){
+ .service-pick{display:none}
+ .svc-select-wrap{display:block}
+ .booking-trust{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;justify-content:center;margin-top:1.2rem;font-size:.9rem;font-weight:700;color:var(--muted)}
+ .booking-card{padding:1.2rem}
+ .service-strip{grid-template-columns:1fr}
+ .service-strip a{flex-direction:row;justify-content:flex-start;align-items:center;text-align:left;gap:.9rem;padding:1rem 1.2rem;border-right:0}
+ .service-strip a::after{content:"\203A";margin-left:auto;font-size:1.4rem;color:var(--green);font-weight:900}
+ .service-strip .ic{font-size:1.4rem}
+ .card{display:flex;align-items:stretch}
+ .card img{width:130px;height:auto;min-height:130px;flex:none}
+ .card-body{flex:1;padding:1rem}
+ .hero-copy h1{font-size:2.2rem}
+}

@@ -79,8 +79,8 @@ function pickEl() {
 function collectDetails(service) {
   var g = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
   var n = function (id) { var el = document.getElementById(id); return el ? (+el.value || 0) : 0; };
-  if (service === 'home') return 'Property: ' + g('fPropertyType') + '; Bedrooms: ' + g('fBedrooms');
-  if (service === 'deep') return 'Property: ' + pick('fPropertyType2', 'fPropertyType') + '; Bedrooms: ' + pick('fBedrooms2', 'fBedrooms') + '; Condition: ' + pick('fCondition', 'fCondition2') + (g('fSpecial') ? '; Special requirements: ' + g('fSpecial') : '');
+  if (service === 'home') return 'Property: ' + g('fPropertyType') + '; Bedrooms: ' + g('fBedrooms') + (g('fSizeHome') ? '; Approx size: ' + g('fSizeHome') + ' m2' : '');
+  if (service === 'deep') return 'Property: ' + pick('fPropertyType2', 'fPropertyType') + '; Bedrooms: ' + pick('fBedrooms2', 'fBedrooms') + '; Condition: ' + pick('fCondition', 'fCondition2') + (g('fSizeDeep') ? '; Approx size: ' + g('fSizeDeep') + ' m2' : '') + (g('fSpecial') ? '; Special requirements: ' + g('fSpecial') : '');
   if (service === 'office') return 'Premises: ' + g('fPremisesType') + '; Approx size: ' + (g('fApproxSize') || 'not given') + '; Frequency: ' + g('fFrequency') + (g('fRequirements') ? '; Requirements: ' + g('fRequirements') : '');
   if (service === 'upholstery') {
     var parts = [];
@@ -91,7 +91,7 @@ function collectDetails(service) {
     if (g('fOtherFurniture')) parts.push('Other: ' + g('fOtherFurniture'));
     return parts.length ? parts.join(', ') : 'No furniture listed';
   }
-  if (service === 'move') return 'Type: ' + g('fMoveType') + '; Property: ' + pick('fPropertyType3', 'fPropertyType') + '; Bedrooms: ' + pick('fBedrooms3', 'fBedrooms') + '; Condition: ' + pick('fCondition2', 'fCondition');
+  if (service === 'move') return 'Type: ' + g('fMoveType') + '; Property: ' + pick('fPropertyType3', 'fPropertyType') + '; Bedrooms: ' + pick('fBedrooms3', 'fBedrooms') + '; Condition: ' + pick('fCondition2', 'fCondition') + (g('fSizeMove') ? '; Approx size: ' + g('fSizeMove') + ' m2' : '');
   return '';
 }
 

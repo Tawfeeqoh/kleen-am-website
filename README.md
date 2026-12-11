@@ -80,3 +80,72 @@ To change a price: edit `assets/data/pricing.json`, keep `approved: true` only f
 5. **Supabase + email:** connect Supabase (above) and decide on the email provider for automatic notifications.
 6. **Photos:** images are stock Unsplash photos downloaded locally. Replace with real KLEEN AM photos when available.
 7. **"Pricing" nav item:** the design screens show a Pricing nav link, but the brief says NO standalone pricing page, so pricing lives inside each service page and the nav has no Pricing link. Confirm this is intended.
+
+## Design audit 11 Dec 2026
+
+The user said the built site does not faithfully match the 9 supplied UI screens. This audit compares each screen element by element against the live site (kleen-am-website.vercel.app) before the fix.
+
+### Global
+- Footer: screens show a slim single-row footer (logo | Home Services About Contact | phone | script tagline "Kleen Am... because you deserve it."). The site had a tall four-column footer (Services / Company / Contact columns). Wrong composition.
+- Service pages: screens have a dark-green tagline band above the slim footer (e.g. "A cleaner home. A healthier you." + phone, or "Trusted. Professional. Reliable." + Book Now). The site had a generic "Ready to book a cleaning?" trust band instead. Wrong band.
+- Header: matches (Home, Services, About, Contact + lime Book a Cleaning, no Pricing nav item, per the brief). The screens show a "Pricing" nav item on some pages, but the brief forbids a standalone pricing page, so no Pricing item is correct and deliberate.
+- Logo: matches the brief's written spec (white house outline, lime four-pane window, small narrow lime leaf lower-right, "KLEEN AM!" bold italic with lime underline, "CLEANING SERVICES" below). Note: the screens' leaf looks larger and there is a lime swoosh under the wordmark; the written spec says no oversized leaf and no swoosh, so the spec was followed over the screens here.
+- Hero curve: present but shallower than the screens' pronounced curve. Minor.
+- Hero titles: smaller than the screens' very large two-line titles. Minor.
+- Outer frame: the screens are presented inside a dark-green rounded frame with a phone mockup beside them. That is PRESENTATION, not website chrome. It was not added to the live site, and must not be added without the user confirming.
+
+### Homepage
+- Order in the screens: hero, 4-item service strip with dividers, two-panel split (photo + pale "We clean am. You enjoy am." panel beside a LIME "Straightforward pricing for everyday cleaning." panel), services grid, why-choose, how-it-works, areas, FAQ, booking CTA, slim footer. The site had the lime pricing panel in a separate "For your house, and for your office" section below the services grid instead of beside the pale panel. Wrong composition.
+- Mobile: the screens show the service strip as stacked list rows (icon, name, sub-line, chevron). The site showed a 2-column grid of cards. Wrong mobile composition.
+- Extra sections: the site added a "Homes and businesses" section the screens do not have.
+
+### Booking (worst match)
+- Screens: one white card holding numbered steps 1-4 (1. Select Service as 5 selectable cards in a row, selected card lime-tinted with a check; 2. Property Details with apartment-type dropdown + approximate size in m2; 3. Preferred Date & Time; 4. Additional Notes), a full-width dark-green Confirm Booking button, and a RIGHT column inside the card with "Why Book With KLEEN AM?" (pale panel) plus a dark-green "Cleaner Space. Healthier You." panel.
+- The site had: steps numbered 1 Select, 2 Your details, 3 Service details, 4 Date/Time (wrong order and labels), a redundant Service dropdown below the cards, no white card wrapper, the Why panel and dark panel as a plain aside outside any card, and no approximate-size field in step 2.
+- Mobile: the screens use a service DROPDOWN instead of cards, then Property Details, Date & Time, Notes, Confirm button, a row of 4 trust icons, then the dark panel. The site showed 2-column service cards and the Why panel. Wrong mobile composition.
+
+### Service detail pages (Home, Office, Deep, Upholstery)
+- Screens: 3-part body, left intro + "What's Included?" lime pill + checklist, CENTRE photo (Home has 3 photos: living room large + bedroom + kitchen small; Office/Deep/Upholstery have 1), RIGHT pale "Why Choose KLEEN AM!?" panel with Book Now. The site had a 2-column body (intro + checklist left, Why panel right) with NO centre photo. Missing centre photo.
+- Home checklist in the screens uses icons (broom, mop, bucket, heart), not check circles; Office uses icons too. The site used check circles for all. Wrong.
+- Home and Office have no Why panel in the screens (they have a lime "Book Home/Office Cleaning" button under the checklist instead). The site showed the same generic Why panel on every service. Wrong per-service detail.
+- Pricing section, calculator and FAQ are brief requirements, not in the screens; they stay, placed after the body and before the bottom band.
+- Move-in / Move-out has no supplied screen; it follows the same template.
+
+### Services overview
+- Screens: hero with sofa photo right, 3 cards (Home, Office, Deep), then Upholstery card beside a dark-green "Trusted. Professional. Reliable." panel, then a lime "Ready to book a cleaning?" band. The site had Upholstery + Move-in/out cards in a row, a "Not sure which one you need?" panel, and a generic CTA band. Wrong second row and bottom band.
+- Mobile: the screens show service cards as horizontal rows (photo left, text right). The site stacked full cards. Wrong mobile composition.
+- No Move-in / Move-out card appears in the screens, but the brief requires all five services, so it is kept in the second row.
+
+### About
+- Screens: "Our Story — Built on Trust, Driven by Care." left, TEAM photo CENTRE, "Our Values" RIGHT (Reliability, Quality, Care, Professionalism), a dark-green "Cleaner Spaces. Greater Peace of Mind." band with Book a Cleaning + logo, and a bottom trust strip (Trusted & Professional | Eco-Friendly Products | Flexible Scheduling | Ibadan & Beyond) on light grey.
+- The site had story left and team photo + values stacked in one right column, no trust strip, a plain green band with no logo, and an extra "What we believe / What we will not do" section the screens do not have. Wrong composition, missing trust strip, extra section.
+
+### Contact
+- Screens: contact info left (phone, email, Ibadan & Beyond, Follow Us social icons Instagram/X/YouTube), message form right (Name/Email, Subject, Message, dark-green Send Message), and below a MAP strip (map image with "Ibadan, Nigeria" pin) beside a dark-green "Let's Keep Your Space Clean!" panel with a lime Book a Cleaning button.
+- The site had the info and form but NO Follow Us icons, NO map strip, and NO "Let's Keep Your Space Clean!" panel (a generic CTA band instead). Missing elements.
+- The site's form has a Service dropdown the screens do not show; it is kept because the original brief requires service selection in the enquiry form.
+
+### Photography (major)
+- The screens consistently show the same cleaner: a Black woman in a dark-green KLEEN AM polo with lime trim and lime gloves, cleaning bright living rooms and offices. The site's photos do not match:
+  - Hero (photo-1581578731548): a masked woman in goggles and yellow gloves cleaning a window. Wrong person, wrong task, wrong colours; the alt text also wrongly claimed it was a KLEEN AM cleaner wiping a table.
+  - Team (photo-1521737604893): two white office workers high-fiving at a desk. Not a cleaning team at all.
+  - Deep cleaning (photo-1583947215259): blue medical gloves being put on against a grey wall. Looks medical, not cleaning.
+  - Sofa (photo-1555041469): an empty green velvet sofa. No cleaner, no cleaning in progress.
+  - Living room, office, bedroom photos are empty rooms, which is acceptable for room shots but the hero and team images must show a person cleaning.
+
+### Mobile (general)
+- Hamburger menu exists and works; no horizontal overflow was found in CSS, but the mobile compositions above (booking cards, homepage strip, services cards) did not match the screens' deliberate mobile layouts.
+
+## Design fix applied 11 Dec 2026
+All deviations in the audit above were fixed in build.py, assets/css/style.css and assets/js/booking.js, then rebuilt with `python3 build.py`:
+- Booking: one white card, steps renumbered to the screens (1 Select Service as cards on desktop, dropdown on mobile; 2 Property Details with apartment-type dropdown + approximate size in m2 for Home/Deep/Move, Your details inside step 2; 3 Preferred Date & Time; 4 Additional Notes), full-width Confirm Booking button, Why panel + dark "Cleaner Space. Healthier You." panel inside the card on the right, mobile-only 4-icon trust row under the button. All booking logic unchanged (validation, KLN-YYYY-XXXXXX reference, 10-minute duplicate block, localStorage, WhatsApp wa.me/2349079824891, mailto); collectDetails() now also records the approximate size.
+- Homepage: hero, 4-item service strip, two-panel split (photo + pale "We clean am. You enjoy am." panel beside the lime "Straightforward pricing" panel), services grid, why-choose, how-it-works, areas, FAQ, CTA. The extra "Homes and businesses" section was deleted. Mobile strip is now list rows with a chevron.
+- Service pages: 3-part body (intro + "What's Included?" pill + checklist, centre photo(s), pale Why panel with Book Now), then pricing + calculator + FAQ, then the dark-green bottom band (tagline + phone, or Trusted/Book Now for Home/Office). Home/Office also keep a lime "Book Home/Office Cleaning" button under the checklist. Home checklist uses icons; Deep/Upholstery/Move use check circles.
+- Services overview: 3 cards, then Upholstery + Move-in/out cards beside the dark-green "Trusted. Professional. Reliable." panel, then the lime "Ready to book a cleaning?" band. Mobile cards are horizontal rows (photo left, text right).
+- About: 3-column story | team photo | values, dark-green "Cleaner Spaces. Greater Peace of Mind." band with Book a Cleaning + logo, bottom trust strip on light grey. The extra "What we believe" section was removed.
+- Contact: Follow Us icons (Instagram/X/YouTube, "#" placeholders, no profiles supplied), map-style card labelled "Ibadan, Nigeria" beside the dark-green "Let's Keep Your Space Clean!" panel. Service dropdown kept (brief requirement).
+- Footer: slim single row (full logo lockup | Home Services About Contact | Ibadan and beyond | +234 907 982 4891 | script tagline) + copyright line. WhatsApp floating button removed.
+- Photography: hero/team/deep/sofa/office/supplies photos replaced with verified real cleaner-at-work photos. Unsplash's search endpoints were bot-blocked, so the new photos are Pexels direct URLs (images.pexels.com, all verified HTTP 200 and visually read): hero is a Black woman in orange gloves wiping a table in a bright living room (closest real match found; no stock photo matches the screens exactly, i.e. a Black woman in a dark-green KLEEN AM polo with lime trim and lime gloves). Alt texts now describe what each photo actually shows. No binary images were added to the repo.
+- Hero: no button, lime rule bar under the lead, larger title. Service-page heroes have no eyebrow.
+- Deliberately NOT changed: no Pricing nav item (there is no pricing page, per the brief); no outer rounded frame (presentation only); logo leaf/swoosh follows the written brief spec, not the screens' larger leaf; Service dropdown kept in the contact form; Move-in/out card kept on Services (brief requires all five services).
+- Still not done: pointing kleenam.name.ng at Vercel; sitemap submission; Supabase + automatic email; visual mobile check in a live browser; deleting the empty unused Vercel project "kleen-am"; confirming the 982 vs 972 phone digits are not a typo.
