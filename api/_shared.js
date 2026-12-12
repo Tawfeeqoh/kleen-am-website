@@ -112,15 +112,15 @@ async function sendEmail(message) {
 }
 
 /* ---- Branded email template (matches the design Tawfeeqoh supplied) ----
-   Email-safe: table layout, inline styles, hosted PNG logo/badge (Gmail
-   strips SVG), system font stack with Montserrat/Nunito first if present. */
+   Email-safe: table layout, inline styles, pre-rendered PNG slices for the
+   header wave, hero swoosh, icons and footer leaves (Gmail strips SVG and
+   ignores most CSS curves), hosted at kleenam.name.ng/api/email-image. */
 var GREEN = '#0B5D3B';
+var DGREEN = '#032e18';
 var LIME = '#D9FF4F';
-var PALE = '#F0FBD2';
+var PALE = '#EFFBD0';
 var INK = '#16302a';
-var LOGO_URL = 'https://kleenam.name.ng/api/email-image?img=logo';
-var CHECK_URL = 'https://kleenam.name.ng/api/email-image?img=check';
-var HERO_URL = 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=640&q=80&auto=format&fit=crop';
+var IMG = 'https://kleenam.name.ng/api/email-image?img=';
 var FONT = "'Montserrat','Nunito',Arial,Helvetica,sans-serif";
 var BODY_FONT = "'Nunito',Arial,Helvetica,sans-serif";
 
@@ -132,67 +132,93 @@ function detailRows(rows) {
   };
 }
 
-/* rows: [label, value] or [label, valueHtml, true] for pre-built links. */
+function iconFor(label) {
+  var l = String(label).toLowerCase();
+  if (/service/.test(l)) return 'ibroom';
+  if (/propert|bedroom|premises|furniture|home type/.test(l)) return 'ihouse';
+  if (/date/.test(l)) return 'icalendar';
+  if (/time/.test(l)) return 'iclock';
+  if (/area|address|location/.test(l)) return 'ipin';
+  if (/instruction|note|message|detail|subject|frequency|size/.test(l)) return 'ichat';
+  if (/name|customer|phone|email/.test(l)) return 'iperson';
+  return 'ichat';
+}
+
+/* Pale card like the reference: calendar icon + title left, lime reference
+   pill right, white inner area, 3 columns of icon rows on desktop that
+   stack into single-column rows on mobile. */
 function detailsCard(title, reference, rows) {
   var cleanRows = rows.filter(function (r) { return r[1]; });
-  var cells = cleanRows.map(function (r) {
-    var value = r[2] ? r[1] : escapeHtml(r[1]).replace(/\n/g, '<br>');
-    return '<td class="ka-cell" width="50%" valign="top" style="padding:8px 14px 8px 0;">' +
-      '<div style="font-family:' + BODY_FONT + ';font-size:12px;color:#5a6b63;text-transform:uppercase;letter-spacing:0.6px;">' +
-      '<span style="color:' + GREEN + ';">&#9679;</span>&nbsp; ' + escapeHtml(r[0]) + '</div>' +
-      '<div style="font-family:' + BODY_FONT + ';font-size:15px;font-weight:bold;color:' + INK + ';padding-top:2px;">' + value + '</div></td>';
-  });
-  var grid = '';
-  for (var i = 0; i < cells.length; i += 2) {
-    grid += '<tr>' + cells[i] + (cells[i + 1] || '<td class="ka-cell" width="50%"></td>') + '</tr>';
-  }
+  var perCol = Math.max(1, Math.ceil(cleanRows.length / 3));
+  var cols = [[], [], []];
+  cleanRows.forEach(function (r, i) { cols[Math.min(2, Math.floor(i / perCol))].push(r); });
+  var colCells = cols.filter(function (c) { return c.length; }).map(function (col, ci) {
+    var items = col.map(function (r) {
+      var value = r[2] ? r[1] : escapeHtml(r[1]).replace(/\n/g, '<br>');
+      return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' +
+        '<td width="32" valign="top" style="padding:7px 7px 7px 0;"><img src="' + IMG + iconFor(r[0]) +
+        '" width="27" height="27" alt="" style="display:block;"></td>' +
+        '<td valign="top" style="padding:7px 0;">' +
+        '<div style="font-family:' + BODY_FONT + ';font-size:13px;color:#41544a;">' + escapeHtml(r[0]) + '</div>' +
+        '<div style="font-family:' + BODY_FONT + ';font-size:13.5px;font-weight:bold;line-height:1.4;color:' + INK + ';">' + value + '</div>' +
+        '</td></tr></table>';
+    }).join('');
+    var border = ci > 0 ? 'border-left:1px solid #d8e6c8;' : '';
+    return '<td class="ka-col" valign="top" style="' + border + 'padding:4px 12px;">' + items + '</td>';
+  }).join('');
   var pill = reference
-    ? '<td align="right" valign="middle"><span style="display:inline-block;background:' + LIME + ';color:' + GREEN +
-      ';font-family:' + FONT + ';font-size:13px;font-weight:bold;padding:6px 14px;border-radius:999px;">' +
+    ? '<td align="right" valign="middle" style="padding-left:10px;"><span class="ka-pill" style="display:inline-block;background:' + LIME + ';color:' + DGREEN +
+      ';font-family:' + FONT + ';font-size:13px;font-weight:bold;padding:7px 14px;border-radius:999px;white-space:nowrap;">Booking #' +
       escapeHtml(reference) + '</span></td>'
     : '';
   return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + PALE +
-    ';border-radius:14px;margin:18px 0;"><tr><td style="padding:18px 20px;">' +
+    ';border-radius:16px;margin:18px 0 14px;"><tr><td style="padding:16px 16px 8px;">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' +
-    '<td valign="middle" style="font-family:' + FONT + ';font-size:18px;font-weight:bold;color:' + GREEN + ';">' +
-    escapeHtml(title) + '</td>' + pill + '</tr></table>' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px;">' + grid + '</table>' +
-    '</td></tr></table>';
+    '<td width="38" valign="middle"><img src="' + IMG + 'icalendar" width="30" height="30" alt="" style="display:block;"></td>' +
+    '<td class="ka-cardtitle" valign="middle" style="font-family:' + FONT + ';font-size:19px;font-weight:bold;color:' + DGREEN + ';white-space:nowrap;">' +
+    escapeHtml(title) + '</td>' + pill + '</tr></table></td></tr>' +
+    '<tr><td style="padding:0 8px 8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;">' +
+    '<tr>' + colCells + '</tr></table></td></tr></table>';
 }
 
 function stepsAndHelp(steps) {
   var items = (steps || []).map(function (step, i) {
-    return '<tr><td valign="top" style="padding:5px 10px 5px 0;"><span style="display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:' +
-      GREEN + ';color:' + LIME + ';font-family:' + FONT + ';font-size:13px;font-weight:bold;">' + (i + 1) + '</span></td>' +
-      '<td valign="top" style="padding:6px 0;font-family:' + BODY_FONT + ';font-size:14px;line-height:1.5;color:' + INK + ';">' +
+    return '<tr><td valign="top" style="padding:6px 12px 6px 0;"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:' +
+      DGREEN + ';color:' + LIME + ';font-family:' + FONT + ';font-size:14px;font-weight:bold;">' + (i + 1) + '</span></td>' +
+      '<td valign="top" style="padding:8px 0;font-family:' + BODY_FONT + ';font-size:14px;line-height:1.5;color:' + INK + ';">' +
       escapeHtml(step) + '</td></tr>';
   }).join('');
   var stepsPanel = steps && steps.length
     ? '<td class="ka-stack" width="58%" valign="top" style="padding-right:12px;">' +
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + PALE + ';border-radius:14px;">' +
-      '<tr><td style="padding:18px 20px;"><div style="font-family:' + FONT + ';font-size:17px;font-weight:bold;color:' + GREEN +
-      ';padding-bottom:8px;">What Happens Next?</div>' +
-      '<table role="presentation" cellpadding="0" cellspacing="0">' + items + '</table></td></tr></table></td>'
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + PALE + ';border-radius:16px;">' +
+      '<tr><td style="padding:18px 20px;">' +
+      '<table role="presentation" cellpadding="0" cellspacing="0"><tr>' +
+      '<td valign="middle" style="padding-right:10px;"><img src="' + IMG + 'ibolt" width="24" height="24" alt="" style="display:block;"></td>' +
+      '<td valign="middle" style="font-family:' + FONT + ';font-size:18px;font-weight:bold;color:' + DGREEN + ';">What Happens Next?</td>' +
+      '</tr></table>' +
+      '<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:6px;">' + items + '</table></td></tr></table></td>'
     : '';
   var helpPanel = '<td class="ka-stack" width="' + (stepsPanel ? '42%' : '100%') + '" valign="top">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + GREEN + ';border-radius:14px;">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + DGREEN + ';border-radius:16px;">' +
     '<tr><td align="center" style="padding:20px 16px;">' +
-    '<div style="font-family:' + FONT + ';font-size:18px;font-weight:bold;color:#ffffff;">Need Help?</div>' +
-    '<div style="font-family:' + BODY_FONT + ';font-size:13px;color:#ffffff;padding:6px 0 12px;">Call or WhatsApp us anytime:</div>' +
-    '<a href="tel:+2349079724891" style="display:inline-block;background:' + LIME + ';color:' + GREEN + ';font-family:' + FONT +
-    ';font-size:15px;font-weight:bold;text-decoration:none;padding:9px 18px;border-radius:999px;">' + BUSINESS_PHONE + '</a>' +
+    '<img src="' + IMG + 'iheadset" width="46" height="46" alt="" style="display:block;margin:0 auto;">' +
+    '<div style="font-family:' + FONT + ';font-size:19px;font-weight:bold;color:#ffffff;padding-top:8px;">Need Help?</div>' +
+    '<div style="font-family:' + BODY_FONT + ';font-size:13px;color:#ffffff;padding:5px 0 12px;">Call or WhatsApp us anytime:</div>' +
+    '<a href="tel:+2349079724891" style="display:inline-block;background:' + LIME + ';color:' + DGREEN + ';font-family:' + FONT +
+    ';font-size:15px;font-weight:bold;text-decoration:none;padding:10px 18px;border-radius:999px;">' +
+    '&#9742;&nbsp; ' + BUSINESS_PHONE + '</a>' +
     '<div style="padding-top:10px;"><a href="https://wa.me/2349079724891" style="font-family:' + BODY_FONT +
     ';font-size:13px;color:' + LIME + ';">Chat on WhatsApp</a></div>' +
     '</td></tr></table></td>';
-  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 18px;"><tr>' +
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 6px;"><tr>' +
     stepsPanel + helpPanel + '</tr></table>';
 }
 
 /* opts: headline, introHtml, cardTitle, reference, rows, quoteHtml, steps, hero */
 function brandedEmail(opts) {
   var hero = opts.hero === false ? '' :
-    '<td class="ka-hero" width="210" valign="top" style="padding-left:16px;">' +
-    '<img src="' + HERO_URL + '" width="210" alt="A clean, comfortable living room" style="display:block;width:210px;max-width:100%;height:auto;border-radius:14px;"></td>';
+    '<td class="ka-hero" width="238" valign="top" align="right" style="padding:0;">' +
+    '<img src="' + IMG + 'hero" width="238" alt="A clean, comfortable living room with a green sofa" style="display:block;width:238px;max-width:100%;height:auto;"></td>';
   var card = opts.rows && opts.rows.length ? detailsCard(opts.cardTitle || 'Details', opts.reference || '', opts.rows) : '';
   var quote = opts.quoteHtml
     ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border-left:5px solid ' + LIME +
@@ -200,35 +226,51 @@ function brandedEmail(opts) {
       ';white-space:pre-wrap;">' + opts.quoteHtml + '</td></tr></table>'
     : '';
   return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<style>@media only screen and (max-width:620px){.ka-stack,.ka-cell{display:block!important;width:100%!important;padding-right:0!important;}' +
-    '.ka-hero{display:none!important;}.ka-tagline{display:none!important;}.ka-headline{font-size:27px!important;}}</style></head>' +
+    '<style>@media only screen and (max-width:620px){' +
+    '.ka-stack,.ka-col{display:block!important;width:auto!important;border-left:none!important;padding-right:12px!important;}' +
+    '.ka-stack{padding-bottom:12px!important;}' +
+    '.ka-hero{width:118px!important;}.ka-hero img{width:118px!important;}' +
+    '.ka-check{width:64px!important;height:64px!important;}' +
+    '.ka-headline{font-size:26px!important;}' +
+    '.ka-hdr-d{display:none!important;}.ka-hdr-m{display:block!important;}' +
+    '.ka-pad{padding-left:16px!important;padding-right:16px!important;}.ka-wrap{width:100%!important;}.ka-heropad{padding-left:16px!important;}.ka-pill{font-size:10px!important;padding:6px 9px!important;}.ka-cardtitle{font-size:15px!important;}.ka-leaves{width:48px!important;}.ka-leaves img{width:44px!important;}.ka-social img{width:22px!important;height:22px!important;}' +
+    '}</style></head>' +
     '<body style="margin:0;padding:0;background:#E8ECEB;">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E8ECEB;"><tr><td align="center" style="padding:18px 10px;">' +
-    '<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:640px;max-width:100%;background:#ffffff;border-radius:18px;overflow:hidden;">' +
-    /* header */
-    '<tr><td style="background:' + GREEN + ';padding:18px 24px;">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' +
-    '<td valign="middle"><img src="' + LOGO_URL + '" width="190" alt="KLEEN AM! Cleaning Services" style="display:block;width:190px;max-width:100%;height:auto;"></td>' +
-    '<td class="ka-tagline" align="right" valign="middle" style="font-family:Georgia,serif;font-style:italic;font-size:15px;color:#ffffff;">A cleaner home. A healthier you.</td>' +
-    '</tr></table></td></tr>' +
-    /* headline + hero */
-    '<tr><td style="padding:24px 24px 4px;">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td valign="top">' +
+    '<table class="ka-wrap" role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:640px;max-width:100%;background:#ffffff;border-radius:18px;overflow:hidden;">' +
+    /* header banner: real icon | divider | wordmark, tagline right, wave bottom */
+    '<tr><td style="padding:0;background:#ffffff;">' +
+    '<img class="ka-hdr-d" src="' + IMG + 'header" width="640" alt="KLEEN AM! Cleaning Services. A cleaner home. A healthier you." style="display:block;width:100%;max-width:640px;height:auto;">' +
+    '<img class="ka-hdr-m" src="' + IMG + 'headerm" width="640" alt="KLEEN AM! Cleaning Services. A cleaner home. A healthier you." style="display:none;width:100%;max-width:640px;height:auto;">' +
+    '</td></tr>' +
+    /* headline + hero photo with lime swoosh */
+    '<tr><td style="padding:6px 0 0 24px;" class="ka-heropad">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td valign="top" style="padding-right:6px;">' +
     '<table role="presentation" cellpadding="0" cellspacing="0"><tr>' +
-    '<td valign="middle" style="padding-right:14px;"><img src="' + CHECK_URL + '" width="64" height="64" alt="" style="display:block;"></td>' +
-    '<td valign="middle" class="ka-headline" style="font-family:' + FONT + ';font-size:32px;line-height:1.15;font-weight:bold;color:' + GREEN + ';">' +
+    '<td valign="middle" style="padding-right:14px;"><img class="ka-check" src="' + IMG + 'check" width="92" height="92" alt="" style="display:block;"></td>' +
+    '<td valign="middle" class="ka-headline" style="font-family:' + FONT + ';font-size:36px;line-height:1.12;font-weight:bold;color:' + DGREEN + ';">' +
     escapeHtml(opts.headline) + '</td></tr></table>' +
-    '<div style="font-family:' + BODY_FONT + ';font-size:15px;line-height:1.65;color:' + INK + ';padding-top:14px;">' + opts.introHtml + '</div>' +
+    '<div style="font-family:' + BODY_FONT + ';font-size:15px;line-height:1.65;color:' + INK + ';padding-top:16px;">' + opts.introHtml + '</div>' +
     '</td>' + hero + '</tr></table></td></tr>' +
-    '<tr><td style="padding:0 24px;">' + card + quote + stepsAndHelp(opts.steps) + '</td></tr>' +
-    /* footer */
-    '<tr><td style="background:' + GREEN + ';padding:20px 24px;">' +
-    '<div style="font-family:' + FONT + ';font-size:16px;font-weight:bold;font-style:italic;color:#ffffff;">Thank you for trusting KLEEN AM!</div>' +
-    '<div style="font-family:' + BODY_FONT + ';font-size:13px;color:#ffffff;padding-top:4px;">The KLEEN AM! Team &middot; We clean am. You enjoy am.</div></td></tr>' +
-    '<tr><td style="background:' + LIME + ';padding:12px 24px;">' +
+    '<tr><td style="padding:0 24px;" class="ka-pad">' + card + quote + stepsAndHelp(opts.steps) + '</td></tr>' +
+    /* footer wave + thank-you + socials (only live accounts linked) */
+    '<tr><td style="padding:8px 0 0;background:#ffffff;"><img src="' + IMG + 'footerwave" width="640" alt="" style="display:block;width:100%;max-width:640px;height:auto;"></td></tr>' +
+    '<tr><td style="background:' + DGREEN + ';padding:6px 24px 20px;" class="ka-pad">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' +
-    '<td style="font-family:' + BODY_FONT + ';font-size:13px;font-weight:bold;color:' + GREEN + ';">Cleaner Spaces. Greater Peace of Mind.</td>' +
-    '<td align="right"><a href="https://kleenam.name.ng" style="font-family:' + BODY_FONT + ';font-size:13px;font-weight:bold;color:' + GREEN +
+    '<td class="ka-leaves" width="86" valign="middle"><img src="' + IMG + 'leaves" width="78" alt="" style="display:block;"></td>' +
+    '<td valign="middle">' +
+    '<div style="font-family:' + FONT + ';font-size:17px;font-weight:bold;font-style:italic;color:#ffffff;">Thank you for trusting KLEEN AM!</div>' +
+    '<div style="font-family:' + BODY_FONT + ';font-size:13px;color:#ffffff;padding-top:5px;">The KLEEN AM! Team &middot; We clean am. You enjoy am.</div></td>' +
+    '<td class="ka-social" align="right" valign="middle" style="white-space:nowrap;">' +
+    '<a href="https://www.tiktok.com/@kleenamcleaning" style="text-decoration:none;"><img src="' + IMG + 'itiktok" width="30" height="30" alt="KLEEN AM on TikTok" style="display:inline-block;border:2px solid #ffffff;border-radius:50%;padding:4px;"></a>&nbsp;&nbsp;' +
+    '<a href="https://kleenam.name.ng" style="text-decoration:none;"><img src="' + IMG + 'iglobe" width="30" height="30" alt="kleenam.name.ng" style="display:inline-block;border:2px solid #ffffff;border-radius:50%;padding:4px;"></a>' +
+    '</td></tr></table></td></tr>' +
+    /* lime bottom bar */
+    '<tr><td style="background:' + LIME + ';padding:13px 24px;" class="ka-pad">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' +
+    '<td width="34" valign="middle"><img src="' + IMG + 'ileaf" width="26" height="26" alt="" style="display:block;"></td>' +
+    '<td valign="middle" style="font-family:' + BODY_FONT + ';font-size:13px;font-weight:bold;color:' + DGREEN + ';">Cleaner Spaces. Greater Peace of Mind.</td>' +
+    '<td align="right" valign="middle" style="border-left:1px solid ' + DGREEN + ';padding-left:16px;"><a href="https://kleenam.name.ng" style="font-family:' + BODY_FONT + ';font-size:13px;font-weight:bold;color:' + DGREEN +
     ';text-decoration:none;">kleenam.name.ng</a></td></tr></table></td></tr>' +
     '</table></td></tr></table></body></html>';
 }
