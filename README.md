@@ -63,7 +63,7 @@ Right now, bookings save in the customer's browser and go out through WhatsApp o
 3. Put the project URL and the anon key (never the service role key) into `assets/js/supabase-config.js`.
 4. Redeploy, then send a test booking and check it lands in the Supabase Table Editor.
 
-Once that's in, automatic email notifications to contact@kleenam.name.ng can be added with a Supabase Edge Function or Resend, so the business gets an email the moment a booking comes in.
+Email runs through Resend now. The domain kleenam.name.ng is verified there for sending and receiving, so when someone books or sends an enquiry, the business gets an email straight away and the customer gets a copy with their reference. Mail sent to contact@kleenam.name.ng also lands in the business inbox, with reply-to set to whoever wrote in, so replying feels like normal email. The Resend key lives in Vercel as an environment variable, never in this repo, and if the email ever cannot send, the form tells the customer honestly and points them to WhatsApp instead of pretending.
 
 ## About the work
 

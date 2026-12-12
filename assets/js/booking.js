@@ -1,5 +1,8 @@
 /* KLEEN AM! booking system.
-   Storage today: localStorage (per browser). Supabase-ready: if
+   Bookings save to localStorage (per browser) and POST to /api/booking,
+   which emails the business and the customer through Resend. If that
+   email cannot be sent, the confirmation says so honestly and points
+   the customer to WhatsApp. Supabase-ready too: if
    window.KLEEN_SUPABASE.url and anonKey are set, we also POST to the
    Supabase REST endpoint (table: bookings). A submitted request is
    RECEIVED, not confirmed. KLEEN AM confirms by phone or WhatsApp. */
@@ -49,6 +52,25 @@ function bookingSummaryText(b) {
   if (b.notes) lines.push('Notes: ' + b.notes);
   lines.push('Please confirm my booking. Thank you.');
   return lines.join('\n');
+}
+function escHtml(v) {
+  return String(v === null || v === undefined ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+/* POST to our own email endpoint. Resolves { ok:true } only when the
+   server confirms the email was sent, so the page never claims an
+   automatic email went out when it did not. */
+function postJson(url, payload) {
+  return fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(function (r) {
+    return r.json().catch(function () { return {}; }).then(function (data) {
+      return { ok: r.ok && data.ok === true, status: r.status, data: data };
+    });
+  }).catch(function () { return { ok: false, status: 0, data: {} }; });
 }
 function trySupabaseInsert(booking) {
   var cfg = window.KLEEN_SUPABASE || {};
@@ -191,19 +213,28 @@ document.addEventListener('DOMContentLoaded', function () {
       formErr.classList.add('show'); return;
     }
     existing.push(booking); saveBookings(existing);
-    trySupabaseInsert(booking).finally(function () {
+    var honeypot = document.getElementById('fWebsite');
+    var payload = Object.assign({}, booking, { website: honeypot ? honeypot.value : '' });
+    Promise.all([trySupabaseInsert(booking), postJson('/api/booking', payload)]).then(function (results) {
+      var emailResult = results[1];
       var wa = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(bookingSummaryText(booking));
       var mail = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Booking request ' + booking.reference + ' - ' + serviceLabel(svc)) + '&body=' + encodeURIComponent(bookingSummaryText(booking));
       document.getElementById('bookingFormWrap').style.display = 'none';
       var conf = document.getElementById('bookingConfirmation');
       document.getElementById('confRef').textContent = booking.reference;
       document.getElementById('confSummary').innerHTML =
-        '<tr><th>Name</th><td>' + booking.name + '</td></tr>' +
-        '<tr><th>Service</th><td>' + serviceLabel(svc) + '</td></tr>' +
-        '<tr><th>Area</th><td>' + booking.area + '</td></tr>' +
-        '<tr><th>Date and time</th><td>' + booking.date + ' at ' + booking.time + '</td></tr>' +
-        '<tr><th>Details</th><td>' + (booking.details || 'None') + '</td></tr>' +
-        (booking.notes ? '<tr><th>Notes</th><td>' + booking.notes + '</td></tr>' : '');
+        '<tr><th>Name</th><td>' + escHtml(booking.name) + '</td></tr>' +
+        '<tr><th>Service</th><td>' + escHtml(serviceLabel(svc)) + '</td></tr>' +
+        '<tr><th>Area</th><td>' + escHtml(booking.area) + '</td></tr>' +
+        '<tr><th>Date and time</th><td>' + escHtml(booking.date) + ' at ' + escHtml(booking.time) + '</td></tr>' +
+        '<tr><th>Details</th><td>' + escHtml(booking.details || 'None') + '</td></tr>' +
+        (booking.notes ? '<tr><th>Notes</th><td>' + escHtml(booking.notes) + '</td></tr>' : '');
+      var statusEl = document.getElementById('confEmailStatus');
+      if (statusEl) {
+        statusEl.textContent = emailResult.ok
+          ? 'We have emailed your request to KLEEN AM and sent a copy to ' + booking.email + '. This request is still received, not yet confirmed, until KLEEN AM confirms by phone or WhatsApp.'
+          : 'Your request is saved on this device, but the automatic email could not be sent just now. Please tap Send on WhatsApp below so KLEEN AM gets your booking right away.';
+      }
       document.getElementById('confWhatsApp').href = wa;
       document.getElementById('confEmail').href = mail;
       conf.style.display = 'block';
@@ -227,8 +258,23 @@ document.addEventListener('DOMContentLoaded', function () {
       var body = 'Name: ' + name + '\nEmail: ' + email + '\nService: ' + enquiry.service + '\n\n' + msg;
       document.getElementById('contactWhatsApp').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(body);
       document.getElementById('contactEmailLink').href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(document.getElementById('cSubject').value.trim() || 'Enquiry from website') + '&body=' + encodeURIComponent(body);
-      cform.style.display = 'none';
-      document.getElementById('contactConfirmation').style.display = 'block';
+      var submitBtn = document.getElementById('cSubmit');
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending your message...'; }
+      var honeypot = document.getElementById('cWebsite');
+      postJson('/api/contact', {
+        name: name, email: email, service: enquiry.service,
+        subject: document.getElementById('cSubject').value.trim(), message: msg,
+        website: honeypot ? honeypot.value : ''
+      }).then(function (emailResult) {
+        var statusEl = document.getElementById('contactEmailStatus');
+        if (statusEl) {
+          statusEl.textContent = emailResult.ok
+            ? 'Thank you, we have your message and we have emailed it to KLEEN AM. To reach us faster, you can also send it on WhatsApp:'
+            : 'Your message is saved on this device, but the automatic email could not be sent just now. Please tap Send on WhatsApp below so KLEEN AM gets it right away:';
+        }
+        cform.style.display = 'none';
+        document.getElementById('contactConfirmation').style.display = 'block';
+      });
     });
   }
 });
