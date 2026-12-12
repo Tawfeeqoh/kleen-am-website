@@ -311,3 +311,67 @@ details p{margin-top:.6rem;color:var(--muted)}
  .card-body{flex:1;padding:1rem}
  .hero-copy h1{font-size:2.2rem}
 }
+
+/* ---- Global fix 12 Dec 2026: logo, wave, footer, icons ---- */
+/* Logo lockup: underline clear of the sub-line, identical in header and footer */
+.logo{display:flex;align-items:center;gap:.65rem}
+.logo svg{width:52px;height:52px;flex:none}
+.logo .word{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.logo .word-name{border-bottom:3px solid var(--lime);padding-bottom:4px;line-height:1.05}
+.logo small{display:block;margin-top:6px;line-height:1.25}
+.site-footer .logo{display:flex;margin-bottom:0}
+.site-footer .logo svg{width:46px;height:46px}
+.site-footer .logo .word{font-size:1.28rem}
+/* Pronounced white wave under every hero (green behind it, white content below) */
+.hero-curve{background:var(--green-deep);line-height:0;margin-top:-1px}
+.hero-curve svg{display:block;width:100%;height:clamp(44px,6vw,72px)}
+.booking-section{background:#fff}
+.booking-card{border:1px solid var(--line)}
+/* Slim single-row footer, script tagline on the right */
+.site-footer{padding:1.4rem 0 1rem}
+.site-footer a{margin-bottom:0}
+.footer-row{display:flex;align-items:center;justify-content:space-between;gap:1rem 1.6rem;flex-wrap:wrap}
+.footer-nav{display:flex;gap:1.3rem;flex-wrap:wrap}
+.footer-nav a{display:inline;color:#fff;font-weight:700;text-decoration:none}
+.footer-contact{display:flex;flex-direction:column;gap:.3rem}
+.footer-place{display:flex;align-items:center;color:#d7e8dd}
+.footer-phone{display:flex;align-items:center;margin-left:0;color:#fff;font-weight:800;text-decoration:none;font-family:'Montserrat';font-size:1.02rem;white-space:nowrap}
+.script{font-family:'Caveat',cursive;font-size:1.75rem;font-weight:700;line-height:1.1;color:#fff;white-space:nowrap}
+.script .lime{color:var(--lime)}
+.footer-copy{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.18);color:#a9c4b4;font-size:.88rem;text-align:center}
+/* Consistent SVG icon set */
+.icon-svg{width:22px;height:22px;display:block;flex:none}
+.inline-ic{display:inline-flex;align-items:center;vertical-align:-4px;margin-right:.45rem}
+.inline-ic .icon-svg{width:19px;height:19px}
+.icon-list .ic{color:var(--green)}
+.service-strip .ic{display:flex;color:var(--green)}
+.service-strip .ic .icon-svg{width:30px;height:30px}
+.service-pick button .ic{display:flex;color:var(--green)}
+.service-pick button .ic .icon-svg{width:28px;height:28px}
+.step-ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--lime-soft);color:var(--green);display:inline-flex;align-items:center;justify-content:center}
+.check-list .tick .icon-svg{width:15px;height:15px}
+.trust-shield,.band-ic,.band-leaf,.about-leaf{display:inline-flex;color:var(--lime)}
+.trust-shield .icon-svg,.band-ic .icon-svg,.band-leaf .icon-svg{width:40px;height:40px}
+.about-leaf .icon-svg{width:46px;height:46px}
+.ready-ic{display:inline-flex;color:var(--green-deep)}
+.ready-ic .icon-svg{width:36px;height:36px}
+.menu-ic{display:flex}
+.menu-ic .icon-svg{width:28px;height:28px}
+.footer-place .inline-ic,.footer-phone .inline-ic,.band-phone .inline-ic{color:var(--lime)}
+.trust-strip-inner span,.booking-trust span{display:inline-flex;align-items:center}
+.trust-strip .inline-ic,.booking-trust .inline-ic,.map-pin .inline-ic{color:var(--green)}
+.map-pin{display:inline-flex;align-items:center}
+.band-phone{display:inline-flex;align-items:center}
+.service-pick button.selected::after{content:"";background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/13px no-repeat}
+@media(max-width:900px){
+ .footer-row{flex-direction:column;align-items:center;text-align:center}
+ .footer-nav{justify-content:center}
+ .footer-contact{align-items:center}
+ .script{white-space:normal;text-align:center}
+}
+@media(max-width:560px){
+ .logo svg{width:44px;height:44px}
+ .logo .word{font-size:1.2rem}
+ .service-strip .ic .icon-svg{width:26px;height:26px}
+ .service-strip a::after{content:"";width:20px;height:20px;flex:none;margin-left:auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B5D3B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat}
+}

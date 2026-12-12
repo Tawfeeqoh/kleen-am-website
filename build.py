@@ -7,18 +7,58 @@ PHONE_TEL = "tel:+2349079824891"
 WA = "https://wa.me/2349079824891"
 EMAIL = "contact@kleenam.name.ng"
 
-LOGO_SVG = """<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 32 L32 12 L54 32 V56 H10 Z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><rect x="26" y="36" width="13" height="13" fill="#D9FF4F"/><path d="M32.5 36v13M26 42.5h13" stroke="#0B5D3B" stroke-width="1.6"/><path d="M48 52c6-1 9-5 9-10-5 0-9 3-9 10z" fill="#D9FF4F"/></svg>"""
+# Consistent inline SVG icon set (stroke icons, currentColor). No emoji icons anywhere.
+ICON_PATHS = {
+ "home": '<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+ "building": '<path d="M5 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h18"/><path d="M9 7h.01M9 11h.01M9 15h.01M13 7h.01M13 11h.01M13 15h.01"/>',
+ "briefcase": '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M3 13h18"/>',
+ "sparkles": '<path d="M11 4l1.7 4.8L17.5 10.5l-4.8 1.7L11 17l-1.7-4.8L4.5 10.5l4.8-1.7z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+ "sofa": '<path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M5 18v2M19 18v2"/>',
+ "box": '<path d="M3 8l9-4 9 4v8l-9 4-9-4z"/><path d="M3 8l9 4 9-4"/><path d="M12 12v8"/>',
+ "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4M16 3v4"/>',
+ "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ "chat": '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/>',
+ "shield": '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ "leaf": '<path d="M5 19C5 10 12 4 20 4c0 8-5 15-14 15"/><path d="M5 19c3-6 7-10 12-12"/>',
+ "phone": '<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+ "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ "pin": '<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ "check": '<path d="M5 12.5l4.5 4.5L19 7"/>',
+ "broom": '<path d="M15 3l6 6"/><path d="M14 8l2 2-5 3-2-2z"/><path d="M9 11L4 16c-1 1.5-1.2 3-1.2 4.2 1.2 0 2.7-.2 4.2-1.2l5-5"/><path d="M7.5 14.5L5 19M10 12.5L8 18"/>',
+ "bucket": '<path d="M5 9h14l-1.5 11h-11z"/><path d="M7 9c0-3.2 2.2-5 5-5s5 1.8 5 5"/><path d="M5 13h13.6"/>',
+ "kitchen": '<path d="M4 12h16v5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M2.5 12h19"/><path d="M8 12a4 4 0 0 1 8 0"/><path d="M12 6.5V5"/>',
+ "bath": '<path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/>',
+ "heart": '<path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/>',
+ "star": '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.8 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/>',
+ "monitor": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+ "trash": '<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/>',
+ "layers": '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+ "expand": '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',
+ "droplet": '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+ "wind": '<path d="M3 8h10a3 3 0 1 0-3-3"/><path d="M2 12.5h14a3 3 0 1 1-3 3"/><path d="M3 17h7"/>',
+ "bed": '<path d="M3 19v-9"/><path d="M3 15h18v4"/><path d="M3 13a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2"/><path d="M6 11V9.5A1.5 1.5 0 0 1 7.5 8h3A1.5 1.5 0 0 1 12 9.5V11"/>',
+ "key": '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M17 6l3 3M14 9l2 2"/>',
+ "list": '<path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>',
+ "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
+ "refresh": '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/>',
+}
+def icon(name, cls="ic"):
+    return ('<span class="' + cls + '" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" '
+            'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
+            'aria-hidden="true" focusable="false">' + ICON_PATHS[name] + '</svg></span>')
+
+LOGO_SVG = """<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 32 L32 12 L54 32 V56 H10 Z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><rect x="26" y="36" width="13" height="13" fill="#D9FF4F"/><path d="M32.5 36v13M26 42.5h13" stroke="#0B5D3B" stroke-width="1.6"/><path d="M45 57c8-1 14-8 15-19-9 1-15 8-15 19z" fill="#D9FF4F"/><path d="M46 55c3-6 7-11 12-14" fill="none" stroke="#0B5D3B" stroke-width="1.6" stroke-linecap="round"/></svg>"""
 
 def logo():
     return ('<a class="logo" href="index.html" aria-label="KLEEN AM! Cleaning Services, home">'
-            + LOGO_SVG + '<span class="word"><span>KLEEN AM!</span><small>CLEANING SERVICES</small></span></a>')
+            + LOGO_SVG + '<span class="word"><span class="word-name">KLEEN AM!</span><small>CLEANING SERVICES</small></span></a>')
 
 def header(active):
     def a(page, label):
         cls = ' class="active"' if page == active else ''
         return f'<a href="{page}"{cls}>{label}</a>'
     return ('<header class="site-header"><div class="container header-inner">' + logo() +
-            '<button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">&#9776;</button>'
+            '<button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">' + icon('menu', 'menu-ic') + '</button>'
             '<nav class="main-nav" id="mainNav" aria-label="Main navigation">'
             + a('index.html','Home') + a('services.html','Services') + a('about.html','About') + a('contact.html','Contact') +
             '</nav><div class="nav-cta"><a class="btn" href="booking.html">Book a Cleaning &rarr;</a></div>'
@@ -27,9 +67,9 @@ def header(active):
 FOOTER = ('<footer class="site-footer"><div class="container"><div class="footer-row">'
  '<div class="footer-brand">' + logo() + '</div>'
  '<nav class="footer-nav" aria-label="Footer navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>'
- '<span class="footer-place">&#9873; Ibadan and beyond</span>'
- '<a class="footer-phone" href="tel:+2349079824891">&#9742; +234 907 982 4891</a>'
- '<p class="script">Kleen Am... <span class=\"lime\">because you deserve it.</span></p></div>'
+ '<div class="footer-contact"><span class="footer-place">' + icon('pin', 'inline-ic') + 'Ibadan and beyond</span>'
+ '<a class="footer-phone" href="tel:+2349079824891">' + icon('phone', 'inline-ic') + '+234 907 982 4891</a></div>'
+ '<p class="script">Kleen Am... <span class="lime">because you deserve it.</span></p></div>'
  '<p class="footer-copy">&copy; <span data-year>2026</span> KLEEN AM! Cleaning Services, Ibadan, Oyo State, Nigeria.</p>'
  '</div></footer>'
  '<script src="assets/js/main.js"></script>')
@@ -71,7 +111,7 @@ def hero(page_label, h1, lead, img, alt):
             '<div class="hero-actions"><a class="btn" href="booking.html">Book a Cleaning &rarr;</a>'
             '<a class="link-under" href="services.html">Explore our services</a></div></div>'
             '<div class="hero-img"><img src="' + img + '" alt="' + alt + '" fetchpriority="high"></div></div></div></section>'
-            '<div class="hero-curve" aria-hidden="true"><svg viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 46 C 300 0 900 0 1200 46 L1200 46 L0 46 Z" fill="#fff"/></svg></div>')
+            '<div class="hero-curve" aria-hidden="true"><svg viewBox="0 0 1200 72" preserveAspectRatio="none"><path d="M0 72 C 300 4 900 4 1200 72 L1200 72 L0 72 Z" fill="#fff"/></svg></div>')
 
 def page_hero(page_label, h1, lead, img, alt, crumbs):
     eyebrow = ('<p class="eyebrow">' + page_label + '</p>') if page_label else ''
@@ -80,7 +120,7 @@ def page_hero(page_label, h1, lead, img, alt, crumbs):
             + eyebrow + '<h1>' + h1 + '</h1><p class="lead">' + lead + '</p>'
             '<div class="hero-rule" aria-hidden="true"></div></div>'
             '<div class="hero-img"><img src="' + img + '" alt="' + alt + '"></div></div></div></section>'
-            '<div class="hero-curve" aria-hidden="true"><svg viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 46 C 300 0 900 0 1200 46 L1200 46 L0 46 Z" fill="#fff"/></svg></div>')
+            '<div class="hero-curve" aria-hidden="true"><svg viewBox="0 0 1200 72" preserveAspectRatio="none"><path d="M0 72 C 300 4 900 4 1200 72 L1200 72 L0 72 Z" fill="#fff"/></svg></div>')
 
 def write_page(filename, title, desc, canonical, active, body, scripts="", extra_jsonld=""):
     html = ('<!DOCTYPE html><html lang="en-NG"><head><meta charset="utf-8">'
@@ -92,7 +132,7 @@ def write_page(filename, title, desc, canonical, active, body, scripts="", extra
       '<meta property="og:site_name" content="KLEEN AM! Cleaning Services">'
       '<meta name="geo.region" content="NG-OY"><meta name="geo.placename" content="Ibadan">'
       '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-      '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">'
+      '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">'
       '<link rel="stylesheet" href="assets/css/style.css">'
       '<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 fill=%22%230B5D3B%22/><text x=%2232%22 y=%2242%22 font-size=%2230%22 text-anchor=%22middle%22 fill=%22%23D9FF4F%22 font-family=%22sans-serif%22 font-weight=%22bold%22>K</text></svg>">'
       + jsonld_business(extra_jsonld) + '</head><body><a class="skip-link" href="#main">Skip to main content</a>'
@@ -113,10 +153,10 @@ def areas_section():
 def why_section():
     return ('<section class="section"><div class="container"><div class="section-head"><p class="kicker">Why book with KLEEN AM</p>'
       '<h2>Why people in Ibadan book us</h2></div><div class="grid-2"><ul class="icon-list">'
-      '<li><span class="ic">&#10003;</span><span><strong>Trusted and professional</strong>A team you can rely on, in your home or your office.</span></li>'
-      '<li><span class="ic">&#10003;</span><span><strong>Eco-friendly products</strong>Safe for your family and the environment.</span></li></ul>'
-      '<ul class="icon-list"><li><span class="ic">&#10003;</span><span><strong>Flexible scheduling</strong>Book at a time that works for you.</span></li>'
-      '<li><span class="ic">&#10003;</span><span><strong>Satisfaction guaranteed</strong>We are not happy until you are.</span></li></ul></div></div></section>')
+      '<li>' + icon('shield') + '<span><strong>Trusted and professional</strong>A team you can rely on, in your home or your office.</span></li>'
+      '<li>' + icon('leaf') + '<span><strong>Eco-friendly products</strong>Safe for your family and the environment.</span></li></ul>'
+      '<ul class="icon-list"><li>' + icon('clock') + '<span><strong>Flexible scheduling</strong>Book at a time that works for you.</span></li>'
+      '<li>' + icon('star') + '<span><strong>Satisfaction guaranteed</strong>We are not happy until you are.</span></li></ul></div></div></section>')
 
 def how_section():
     return ('<section class="section tint"><div class="container"><div class="section-head"><p class="kicker">How it works</p><h2>Four steps, no wahala</h2></div>'
@@ -130,10 +170,10 @@ home_body = (
  hero("KLEEN AM! Cleaning Services", "A cleaner space.<br><span class=\"lime\">More room to enjoy life.</span>",
       "Home and business cleaning across Ibadan, done with care and attention.",
       "https://images.pexels.com/photos/6197046/pexels-photo-6197046.jpeg?auto=compress&cs=tinysrgb&w=1200", "A woman in orange gloves wiping a table in a bright living room")
- + '<nav class="service-strip" aria-label="Services"><a href="home-cleaning.html"><span class="ic">&#8962;</span><strong>Home Cleaning</strong><span>A fresh, spotless home.</span></a>'
-   '<a href="office-cleaning.html"><span class="ic">&#127970;</span><strong>Office Cleaning</strong><span>A healthier workspace.</span></a>'
-   '<a href="deep-cleaning.html"><span class="ic">&#10022;</span><strong>Deep Cleaning</strong><span>A deeper level of clean.</span></a>'
-   '<a href="upholstery-cleaning.html"><span class="ic">&#128715;</span><strong>Upholstery Cleaning</strong><span>Clean furniture, longer life.</span></a></nav>'
+ + '<nav class="service-strip" aria-label="Services"><a href="home-cleaning.html">' + icon('home') + '<strong>Home Cleaning</strong><span>A fresh, spotless home.</span></a>'
+   '<a href="office-cleaning.html">' + icon('building') + '<strong>Office Cleaning</strong><span>A healthier workspace.</span></a>'
+   '<a href="deep-cleaning.html">' + icon('sparkles') + '<strong>Deep Cleaning</strong><span>A deeper level of clean.</span></a>'
+   '<a href="upholstery-cleaning.html">' + icon('sofa') + '<strong>Upholstery Cleaning</strong><span>Clean furniture, longer life.</span></a></nav>'
  + '<section class="section"><div class="container"><div class="home-split"><div class="split"><div class="photo"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80&auto=format&fit=crop" alt="A clean, bright living room with a grey sofa and plants in Ibadan"></div>'
    '<div class="panel-pale"><p class="kicker">We clean am. You enjoy am.</p><h2>We clean am.<br>You enjoy am.</h2>'
    '<p>KLEEN AM! is a professional cleaning service committed to giving you a cleaner, healthier and more comfortable space. '
@@ -183,9 +223,9 @@ services_body = (
  + '</div><div class="grid-3" style="margin-top:1.4rem">'
  + svc_card("https://images.pexels.com/photos/4401538/pexels-photo-4401538.jpeg?auto=compress&cs=tinysrgb&w=1200","Vacuuming a fabric chair during upholstery cleaning","Upholstery Cleaning","Clean furniture, longer life. Priced by your furniture, by quote.","upholstery-cleaning.html")
  + svc_card("https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&q=80&auto=format&fit=crop","Empty clean bedroom ready to move into","Move-in / Move-out Cleaning","A proper clean before you move in, or after you move out. Priced by quote.","move-in-move-out.html")
- + '<div class="panel-green trusted-panel"><span class="trust-shield">&#10003;</span><h3>Trusted. Professional. Reliable.</h3><p>With KLEEN AM!, you get more than a clean space. You get peace of mind.</p><p><a class="btn" href="booking.html">Book a Cleaning &rarr;</a></p></div>'
+ + '<div class="panel-green trusted-panel">' + icon('shield', 'trust-shield') + '<h3>Trusted. Professional. Reliable.</h3><p>With KLEEN AM!, you get more than a clean space. You get peace of mind.</p><p><a class="btn" href="booking.html">Book a Cleaning &rarr;</a></p></div>'
  + '</div></div></section>'
- + '<section class="ready-band"><div class="container ready-band-inner"><div class="ready-text"><span class="ready-ic">&#128197;</span><div><h3>Ready to book a cleaning?</h3><p>Let&rsquo;s get your space looking its best.</p></div></div><a class="btn dark" href="booking.html">Book Now &rarr;</a></div></section>'
+ + '<section class="ready-band"><div class="container ready-band-inner"><div class="ready-text">' + icon('calendar', 'ready-ic') + '<div><h3>Ready to book a cleaning?</h3><p>Let&rsquo;s get your space looking its best.</p></div></div><a class="btn dark" href="booking.html">Book Now &rarr;</a></div></section>'
 )
 write_page("services.html", "Cleaning Services in Ibadan | KLEEN AM! Home, Office, Deep & Sofa Cleaning",
  "All KLEEN AM! cleaning services in Ibadan: regular home cleaning, office cleaning, deep cleaning, upholstery cleaning and move-in / move-out cleaning.",
@@ -209,32 +249,44 @@ SVC_WHY = {
  "Move-in / Move-out Cleaning": ["Safe & effective cleaning", "Trusted & professional", "Eco-friendly products"],
 }
 SVC_ICONS = {
- "Home Cleaning": ["\U0001f9f9", "\U0001f9fd", "\U0001f6c1", "\u2665"],
- "Office Cleaning": ["\U0001f5a5", "\U0001f5d1", "\U0001f9f9", "\U0001f6bb"],
+ "Home Cleaning": ["sparkles", "broom", "layers", "kitchen", "bath"],
+ "Office Cleaning": ["monitor", "trash", "broom", "bath"],
+ "Deep Cleaning": ["kitchen", "bath", "expand", "sparkles", "broom", "shield"],
+ "Upholstery Cleaning": ["sofa", "bed", "droplet", "wind"],
+ "Move-in / Move-out Cleaning": ["box", "sparkles", "layers", "expand", "key"],
+}
+WHY_ICONS = {
+ "Safe & effective cleaning": "shield",
+ "Trusted & professional": "shield",
+ "Eco-friendly products": "leaf",
+ "Thorough & professional": "sparkles",
+ "Healthier living space": "heart",
+ "Longer-lasting cleanliness": "clock",
+ "Prolongs the life of your furniture": "refresh",
 }
 def svc_band(label, slug):
     if label == "Home Cleaning":
-        return ('<section class="bottom-band"><div class="container bottom-band-inner"><div class="band-text"><span class="band-ic">&#10003;</span><div><strong>Trusted. Professional. Reliable.</strong><p>With KLEEN AM!, you get more than a clean space. You get peace of mind.</p></div></div>'
+        return ('<section class="bottom-band"><div class="container bottom-band-inner"><div class="band-text">' + icon('shield', 'band-ic') + '<div><strong>Trusted. Professional. Reliable.</strong><p>With KLEEN AM!, you get more than a clean space. You get peace of mind.</p></div></div>'
                 '<a class="btn" href="booking.html?service=home">Book Now &rarr;</a></div></section>')
     if label == "Office Cleaning":
-        return ('<section class="bottom-band"><div class="container bottom-band-inner"><div class="band-text"><span class="band-ic">&#10003;</span><div><strong>Trusted. Professional. Reliable.</strong><p>A cleaner workspace for greater productivity.</p></div></div>'
+        return ('<section class="bottom-band"><div class="container bottom-band-inner"><div class="band-text">' + icon('shield', 'band-ic') + '<div><strong>Trusted. Professional. Reliable.</strong><p>A cleaner workspace for greater productivity.</p></div></div>'
                 '<a class="btn" href="booking.html?service=office">Book Now &rarr;</a></div></section>')
     taglines = {"Deep Cleaning": "A deeper clean. A healthier you.", "Upholstery Cleaning": "A cleaner home. A healthier you.", "Move-in / Move-out Cleaning": "A fresh start, in a clean space."}
-    return ('<section class="bottom-band"><div class="container bottom-band-inner"><div class="band-text"><span class="band-leaf">&#127811;</span><p class="band-tagline">' + taglines.get(label, "A cleaner home. A healthier you.") + '</p></div>'
-            '<a class="band-phone" href="tel:+2349079824891">&#9742; +234 907 982 4891</a></div></section>')
+    return ('<section class="bottom-band"><div class="container bottom-band-inner"><div class="band-text">' + icon('leaf', 'band-leaf') + '<p class="band-tagline">' + taglines.get(label, "A cleaner home. A healthier you.") + '</p></div>'
+            '<a class="band-phone" href="tel:+2349079824891">' + icon('phone', 'inline-ic') + '+234 907 982 4891</a></div></section>')
 
 def service_page(fname, title, desc, canonical, label, h1, lead, img, alt, intro, included, pricing_html, faq, service_name, service_desc):
     crumbs = '<a href="index.html">Home</a> &gt; <a href="services.html">Services</a> &gt; <span class="current">' + label + '</span>'
     slug = fname.replace('.html','').replace('-cleaning','').replace('move-in-move-out','move')
     icons = SVC_ICONS.get(label)
     if icons:
-        checks = "".join(f"<li><span class=\"ic\">{ic}</span><span>{x}</span></li>" for ic, x in zip(icons, included))
+        checks = "".join(f"<li>{icon(ic)}<span>{x}</span></li>" for ic, x in zip(icons, included))
         check_class = "icon-list"
     else:
-        checks = "".join(f"<li><span class=\"tick\">&#10003;</span><span>{x}</span></li>" for x in included)
+        checks = "".join(f"<li>{icon('check', 'tick')}<span>{x}</span></li>" for x in included)
         check_class = "check-list"
     book_btn = ('<p><a class="btn" href="booking.html?service=' + slug + '">Book ' + label + ' &rarr;</a></p>') if label in ("Home Cleaning", "Office Cleaning") else ''
-    why_items = "".join(f"<li><span class=\"ic\">&#10003;</span><span><strong>{w}</strong></span></li>" for w in SVC_WHY.get(label, SVC_WHY["Home Cleaning"]))
+    why_items = "".join(f"<li>{icon(WHY_ICONS.get(w, 'check'))}<span><strong>{w}</strong></span></li>" for w in SVC_WHY.get(label, SVC_WHY["Home Cleaning"]))
     body = (page_hero("", h1, lead, img, alt, crumbs)
       + '<section class="section"><div class="container"><div class="svc-body"><div>'
       + '<p style="font-size:1.12rem">' + intro + '</p>'
@@ -363,15 +415,15 @@ about_body = (
    'and we check that you are happy with it. If something is not right, tell us. We would rather fix it than lose your trust.</p></div>'
    '<div><img class="about-team" src="https://images.pexels.com/photos/6197108/pexels-photo-6197108.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Three cleaners in matching uniforms cleaning a kitchen and dining room together"></div>'
    '<div><p class="kicker">Our values</p><ul class="icon-list">'
-   '<li><span class="ic">&#10003;</span><span><strong>Reliability</strong>You can count on us.</span></li>'
-   '<li><span class="ic">&#10003;</span><span><strong>Quality</strong>We never compromise.</span></li>'
-   '<li><span class="ic">&#10003;</span><span><strong>Care</strong>Your space matters.</span></li>'
-   '<li><span class="ic">&#10003;</span><span><strong>Professionalism</strong>Always, in all we do.</span></li></ul></div></div></div></section>'
- + '<section class="about-band"><div class="container about-band-inner"><span class="about-leaf" aria-hidden="true">&#127811;</span><div><h2>Cleaner Spaces.<br><span class=\"lime\">Greater Peace of Mind.</span></h2>'
+   '<li>' + icon('clock') + '<span><strong>Reliability</strong>You can count on us.</span></li>'
+   '<li>' + icon('star') + '<span><strong>Quality</strong>We never compromise.</span></li>'
+   '<li>' + icon('heart') + '<span><strong>Care</strong>Your space matters.</span></li>'
+   '<li>' + icon('briefcase') + '<span><strong>Professionalism</strong>Always, in all we do.</span></li></ul></div></div></div></section>'
+ + '<section class="about-band"><div class="container about-band-inner">' + icon('leaf', 'about-leaf') + '<div><h2>Cleaner Spaces.<br><span class=\"lime\">Greater Peace of Mind.</span></h2>'
    '<p>Whether at home or in the office, KLEEN AM! is your trusted partner for a cleaner, healthier environment.</p></div>'
    '<a class="btn" href="booking.html">Book a Cleaning &rarr;</a>'
    '<span class="about-band-logo">' + LOGO_SVG.replace('viewBox','style="width:64px;height:64px" viewBox') + '</span></div></section>'
- + '<section class="trust-strip"><div class="container trust-strip-inner"><span>&#10003; Trusted &amp; Professional</span><span>&#127811; Eco-Friendly Products</span><span>&#128336; Flexible Scheduling</span><span>&#9873; Ibadan &amp; Beyond</span></div></section>'
+ + '<section class="trust-strip"><div class="container trust-strip-inner"><span>' + icon('shield', 'inline-ic') + 'Trusted &amp; Professional</span><span>' + icon('leaf', 'inline-ic') + 'Eco-Friendly Products</span><span>' + icon('clock', 'inline-ic') + 'Flexible Scheduling</span><span>' + icon('pin', 'inline-ic') + 'Ibadan &amp; Beyond</span></div></section>'
 )
 write_page("about.html", "About KLEEN AM! | Cleaning Service in Ibadan, Oyo State",
  "About KLEEN AM! Cleaning Services in Ibadan: a professional cleaning service built on trust, driven by care. Home, office, deep and upholstery cleaning.",
@@ -384,9 +436,9 @@ contact_body = (
    "https://images.pexels.com/photos/7513111/pexels-photo-7513111.jpeg?auto=compress&cs=tinysrgb&w=1200", "Rubber gloves, a cloth and a spray bottle on a table",
    '<a href="index.html">Home</a> &gt; <span class="current">Contact</span>')
  + '<section class="section"><div class="container"><div class="grid-2"><div><h2>Contact Information</h2><p>Reach us through any of the channels below.</p>'
-   '<ul class="icon-list"><li><span class="ic">&#9742;</span><span><strong><a href="tel:+2349079824891">+234 907 982 4891</a></strong>Call or WhatsApp</span></li>'
-   '<li><span class="ic">&#9993;</span><span><strong><a href="mailto:contact@kleenam.name.ng">contact@kleenam.name.ng</a></strong>Send us an email</span></li>'
-   '<li><span class="ic">&#9873;</span><span><strong>Ibadan and Beyond</strong>Serving homes and businesses in Ibadan, Oyo State</span></li></ul>'
+   '<ul class="icon-list"><li>' + icon('phone') + '<span><strong><a href="tel:+2349079824891">+234 907 982 4891</a></strong>Call or WhatsApp</span></li>'
+   '<li>' + icon('mail') + '<span><strong><a href="mailto:contact@kleenam.name.ng">contact@kleenam.name.ng</a></strong>Send us an email</span></li>'
+   '<li>' + icon('pin') + '<span><strong>Ibadan and Beyond</strong>Serving homes and businesses in Ibadan, Oyo State</span></li></ul>'
    '<p style="margin-top:1rem"><a class="btn dark" href="https://wa.me/2349079824891">Chat on WhatsApp &rarr;</a></p>'
    '<p class="follow-title"><strong>Follow Us</strong></p><div class="follow-us">'
    '<a href="#" aria-label="KLEEN AM on Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3" fill="#fff"/></svg></a>'
@@ -406,7 +458,7 @@ contact_body = (
    '<p style="margin-top:1rem"><a class="btn" id="contactWhatsApp" href="#" target="_blank" rel="noopener">Send on WhatsApp</a> <a class="btn dark" id="contactEmailLink" href="#">Send by Email</a></p></div>'
    '</div></div></div></section>'
  + '<section class="map-band"><div class="container map-band-inner">'
-   '<div class="map-card"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="190" fill="#dcefe4"/><path d="M0 60 H400 M0 120 H400 M80 0 V190 M200 0 V190 M320 0 V190" stroke="#ffffff" stroke-width="10" fill="none"/><path d="M0 90 H400 M140 0 V190 M260 0 V190" stroke="#ffffff" stroke-width="5" fill="none"/><rect x="30" y="30" width="40" height="24" fill="#b8dcc4"/><rect x="240" y="140" width="52" height="30" fill="#b8dcc4"/><circle cx="200" cy="95" r="14" fill="#0B5D3B"/><circle cx="200" cy="95" r="6" fill="#D9FF4F"/></svg><span class="map-pin">&#9873; Ibadan, Nigeria</span></div>'
+   '<div class="map-card"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="190" fill="#dcefe4"/><path d="M0 60 H400 M0 120 H400 M80 0 V190 M200 0 V190 M320 0 V190" stroke="#ffffff" stroke-width="10" fill="none"/><path d="M0 90 H400 M140 0 V190 M260 0 V190" stroke="#ffffff" stroke-width="5" fill="none"/><rect x="30" y="30" width="40" height="24" fill="#b8dcc4"/><rect x="240" y="140" width="52" height="30" fill="#b8dcc4"/><circle cx="200" cy="95" r="14" fill="#0B5D3B"/><circle cx="200" cy="95" r="6" fill="#D9FF4F"/></svg><span class="map-pin">' + icon('pin', 'inline-ic') + 'Ibadan, Nigeria</span></div>'
    '<div class="map-cta"><h2>Let&rsquo;s Keep<br><span class=\"lime\">Your Space Clean!</span></h2><p>Book a cleaning today and enjoy a fresher, healthier environment.</p><a class="btn" href="booking.html">Book a Cleaning &rarr;</a></div>'
    '</div></section>'
 )
@@ -422,16 +474,16 @@ booking_body = (
    '<a href="index.html">Home</a> &gt; <span class="current">Booking</span>')
  + '<section class="booking-section"><div class="container"><div class="booking-card"><div class="booking-grid"><div class="booking-main"><div id="bookingFormWrap">'
    '<form id="bookingForm" novalidate>'
-   '<h2 class="step-title"><span class="step-ic">&#128197;</span> 1. Select Service</h2><p class="step-sub">Choose the cleaning service you need.</p>'
+   '<h2 class="step-title">' + icon('list', 'step-ic') + '1. Select Service</h2><p class="step-sub">Choose the cleaning service you need.</p>'
    '<div class="service-pick" role="group" aria-label="Select service">'
-   '<button type="button" data-service="home"><span class="ic">&#8962;</span>Home Cleaning</button>'
-   '<button type="button" data-service="office"><span class="ic">&#128188;</span>Office Cleaning</button>'
-   '<button type="button" data-service="deep"><span class="ic">&#10022;</span>Deep Cleaning</button>'
-   '<button type="button" data-service="upholstery"><span class="ic">&#128715;</span>Upholstery Cleaning</button>'
-   '<button type="button" data-service="move"><span class="ic">&#128230;</span>Move-in / Move-out</button></div>'
+   '<button type="button" data-service="home">' + icon('home') + 'Home Cleaning</button>'
+   '<button type="button" data-service="office">' + icon('building') + 'Office Cleaning</button>'
+   '<button type="button" data-service="deep">' + icon('sparkles') + 'Deep Cleaning</button>'
+   '<button type="button" data-service="upholstery">' + icon('sofa') + 'Upholstery Cleaning</button>'
+   '<button type="button" data-service="move">' + icon('box') + 'Move-in / Move-out</button></div>'
    '<div class="svc-select-wrap"><label for="fService">Service</label><select id="fService" required><option value="home">Home Cleaning</option><option value="office">Office Cleaning</option><option value="deep">Deep Cleaning</option><option value="upholstery">Upholstery Cleaning</option><option value="move">Move-in / Move-out Cleaning</option></select></div>'
    '<div id="estimateBox" class="note"><p>See the price calculator on the service page before you book, or ask us to confirm the price when we call you.</p></div>'
-   '<h2 class="step-title"><span class="step-ic">&#127970;</span> 2. Property Details</h2><p class="step-sub">Tell us about your space.</p>'
+   '<h2 class="step-title">' + icon('home', 'step-ic') + '2. Property Details</h2><p class="step-sub">Tell us about your space.</p>'
    '<div class="cond-fields" id="cond-home"><label for="fPropertyType">Apartment type</label><select id="fPropertyType"><option value="">Select Apartment Type</option><option>Studio / Self-contained</option><option>Flat</option><option>House</option><option>Duplex</option></select><p class="field-error" data-error-for="fPropertyType"></p><label for="fBedrooms">Bedroom count</label><select id="fBedrooms"><option value="">Select bedrooms</option><option>Studio / Self-contained</option><option>1 Bedroom</option><option>2 Bedrooms</option><option>3 Bedrooms</option><option>4 Bedrooms</option><option>5+ Bedrooms</option></select><p class="field-error" data-error-for="fBedrooms"></p><label for="fSizeHome">Approximate size</label><div class="size-input"><input id="fSizeHome" type="number" min="0" inputmode="numeric" placeholder="e.g. 85"><span>m&sup2;</span></div></div>'
    '<div class="cond-fields" id="cond-deep"><label for="fPropertyType2">Property type</label><select id="fPropertyType2"><option value="">Select property type</option><option>Studio / Self-contained</option><option>Flat</option><option>House</option><option>Duplex</option></select><label for="fBedrooms2">Bedroom count</label><select id="fBedrooms2"><option value="">Select bedrooms</option><option>1 Bedroom</option><option>2 Bedrooms</option><option>3 Bedrooms</option><option>4+ Bedrooms</option></select><label for="fCondition">Property condition</label><select id="fCondition"><option value="">Select condition</option><option>Regularly cleaned</option><option>Not cleaned in a while</option><option>After renovation</option><option>Heavy dirt / stains</option></select><p class="field-error" data-error-for="fCondition"></p><label for="fSpecial">Special requirements</label><textarea id="fSpecial" placeholder="e.g. focus on kitchen, pet-friendly, etc."></textarea><label for="fSizeDeep">Approximate size</label><div class="size-input"><input id="fSizeDeep" type="number" min="0" inputmode="numeric" placeholder="e.g. 85"><span>m&sup2;</span></div></div>'
    '<div class="cond-fields" id="cond-office"><label for="fPremisesType">Premises type</label><select id="fPremisesType"><option value="">Select premises type</option><option>Office</option><option>Shop</option><option>Restaurant / cafe</option><option>School / training centre</option><option>Other workspace</option></select><p class="field-error" data-error-for="fPremisesType"></p><label for="fApproxSize">Approximate size (optional)</label><input id="fApproxSize" placeholder="e.g. 3 rooms, about 120 sqm"><label for="fFrequency">Cleaning frequency</label><select id="fFrequency"><option value="">Select frequency</option><option>One-off</option><option>Daily</option><option>Weekly</option><option>Twice a week</option><option>Monthly</option></select><p class="field-error" data-error-for="fFrequency"></p><label for="fRequirements">Requirements</label><textarea id="fRequirements" placeholder="Tell us what you need cleaned and how often."></textarea></div>'
@@ -442,14 +494,14 @@ booking_body = (
    '<div><label for="fPhone">Phone number</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="0907 982 4891" required><p class="field-error" data-error-for="fPhone"></p></div></div>'
    '<label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" required><p class="field-error" data-error-for="fEmail"></p>'
    '<label for="fArea">Location / area in Ibadan</label><input id="fArea" placeholder="e.g. Bodija, Akobo, Ring Road" required><p class="field-error" data-error-for="fArea"></p>'
-   '<h2 class="step-title"><span class="step-ic">&#128336;</span> 3. Preferred Date &amp; Time</h2><p class="step-sub">When would you like us to come?</p>'
+   '<h2 class="step-title">' + icon('calendar', 'step-ic') + '3. Preferred Date &amp; Time</h2><p class="step-sub">When would you like us to come?</p>'
    '<div class="form-row"><div><label for="fDate">Select Date</label><input id="fDate" type="date" required><p class="field-error" data-error-for="fDate"></p></div>'
    '<div><label for="fTime">Select Time</label><select id="fTime" required><option value="">Select time</option><option>Morning (8am - 11am)</option><option>Midday (11am - 2pm)</option><option>Afternoon (2pm - 5pm)</option><option>Evening (5pm - 7pm)</option></select><p class="field-error" data-error-for="fTime"></p></div></div>'
-   '<h2 class="step-title"><span class="step-ic">&#128172;</span> 4. Additional Notes</h2><p class="step-sub">Any special requests? (Optional)</p>'
+   '<h2 class="step-title">' + icon('chat', 'step-ic') + '4. Additional Notes</h2><p class="step-sub">Any special requests? (Optional)</p>'
    '<label for="fNotes">Additional notes (optional)</label><textarea id="fNotes" placeholder="e.g. focus on kitchen, pet-friendly, etc."></textarea>'
    '<p class="form-error" id="formError"></p>'
    '<p style="margin-top:1.2rem"><button class="btn dark" id="submitBooking" type="submit" style="width:100%;justify-content:center">Confirm Booking &rarr;</button></p>'
-   '<div class="booking-trust"><span>&#10003; Trusted &amp; Professional</span><span>&#127811; Eco-Friendly Products</span><span>&#128336; Flexible Scheduling</span><span>&#10003; Satisfaction Guaranteed</span></div>'
+   '<div class="booking-trust"><span>' + icon('shield', 'inline-ic') + 'Trusted &amp; Professional</span><span>' + icon('leaf', 'inline-ic') + 'Eco-Friendly Products</span><span>' + icon('clock', 'inline-ic') + 'Flexible Scheduling</span><span>' + icon('star', 'inline-ic') + 'Satisfaction Guaranteed</span></div>'
    '<p style="font-size:.92rem;color:var(--muted);margin-top:.8rem">Sending this form is a booking request, not a confirmed appointment. KLEEN AM! will call or WhatsApp you to confirm the price, date and time.</p>'
    '</form></div>'
    '<div class="confirm-box" id="bookingConfirmation" style="display:none"><h2>Request received.</h2><p>Thank you. Your booking reference is:</p><p class="ref" id="confRef"></p>'
@@ -458,10 +510,10 @@ booking_body = (
    '<p style="margin-top:1rem"><a class="btn" id="confWhatsApp" href="#" target="_blank" rel="noopener">Send on WhatsApp</a> <a class="btn dark" id="confEmail" href="#">Send by Email</a></p>'
    '<p style="margin-top:1rem"><a href="booking.html">Make another booking</a></p></div>'
    '</div><aside class="booking-aside"><div class="panel-pale booking-why"><h3>Why Book With KLEEN AM?</h3>'
-   '<ul class="icon-list"><li><span class="ic">&#10003;</span><span><strong>Trusted and Professional</strong>A team you can rely on.</span></li>'
-   '<li><span class="ic">&#10003;</span><span><strong>Eco-Friendly Products</strong>Safe for your family and the environment.</span></li>'
-   '<li><span class="ic">&#10003;</span><span><strong>Flexible Scheduling</strong>Book at your convenience.</span></li>'
-   '<li><span class="ic">&#10003;</span><span><strong>Satisfaction Guaranteed</strong>We are not happy until you are.</span></li></ul></div>'
+   '<ul class="icon-list"><li>' + icon('shield') + '<span><strong>Trusted and Professional</strong>A team you can rely on.</span></li>'
+   '<li>' + icon('leaf') + '<span><strong>Eco-Friendly Products</strong>Safe for your family and the environment.</span></li>'
+   '<li>' + icon('clock') + '<span><strong>Flexible Scheduling</strong>Book at your convenience.</span></li>'
+   '<li>' + icon('star') + '<span><strong>Satisfaction Guaranteed</strong>We are not happy until you are.</span></li></ul></div>'
    '<div class="panel-green booking-panel"><h3 style="color:#fff">Cleaner Space.<br><span class="lime">Healthier You.</span></h3>'
    '<p style="color:#d7e8dd">Questions? Call or WhatsApp <a href="tel:+2349079824891" style="color:#fff">+234 907 982 4891</a> or email <a href="mailto:contact@kleenam.name.ng" style="color:#fff">contact@kleenam.name.ng</a>.</p></div></aside>'
    '</div></div></div></section>'
