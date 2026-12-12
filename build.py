@@ -51,7 +51,7 @@ LOGO_SVG = """<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 32 L32 12
 
 def logo():
     return ('<a class="logo" href="index.html" aria-label="KLEEN AM! Cleaning Services, home">'
-            + LOGO_SVG + '<span class="word"><span class="word-name">KLEEN AM!</span><small>CLEANING SERVICES</small></span></a>')
+            '<img class="logo-img" src="/api/email-image?img=lockup" alt="KLEEN AM! Cleaning Services" width="900" height="613"></a>')
 
 def header(active):
     def a(page, label):
@@ -78,7 +78,7 @@ def jsonld_business(extra=""):
     return ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"CleaningService",'
             '"name":"KLEEN AM! Cleaning Services","alternateName":"KLEEN AM","url":"https://kleenam.name.ng",'
             '"email":"contact@kleenam.name.ng","telephone":"+2349079724891",'
-            '"slogan":"We clean am. You enjoy am.",'
+            '"slogan":"We clean am. You enjoy am.","logo":"https://kleenam.name.ng/api/email-image?img=lockup","image":"https://kleenam.name.ng/api/email-image?img=og",'
             '"description":"KLEEN AM! is a cleaning service in Ibadan, Oyo State, Nigeria, offering home cleaning, office cleaning, deep cleaning, upholstery cleaning and move-in / move-out cleaning.",'
             '"areaServed":[{"@type":"City","name":"Ibadan"},{"@type":"State","name":"Oyo State"},{"@type":"Country","name":"Nigeria"}],'
             '"address":{"@type":"PostalAddress","addressLocality":"Ibadan","addressRegion":"Oyo State","addressCountry":"NG"},'
@@ -130,11 +130,14 @@ def write_page(filename, title, desc, canonical, active, body, scripts="", extra
       '<meta property="og:type" content="website"><meta property="og:title" content="' + title + '">'
       '<meta property="og:description" content="' + desc + '"><meta property="og:url" content="' + canonical + '">'
       '<meta property="og:site_name" content="KLEEN AM! Cleaning Services">'
+      '<meta property="og:image" content="https://kleenam.name.ng/api/email-image?img=og"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+      '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kleenam.name.ng/api/email-image?img=og">'
       '<meta name="geo.region" content="NG-OY"><meta name="geo.placename" content="Ibadan">'
       '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
       '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">'
       '<link rel="stylesheet" href="assets/css/style.css">'
-      '<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 fill=%22%230B5D3B%22/><text x=%2232%22 y=%2242%22 font-size=%2230%22 text-anchor=%22middle%22 fill=%22%23D9FF4F%22 font-family=%22sans-serif%22 font-weight=%22bold%22>K</text></svg>">'
+      '<link rel="icon" type="image/png" sizes="192x192" href="/api/email-image?img=favicon">'
+      '<link rel="apple-touch-icon" sizes="180x180" href="/api/email-image?img=apple">'
       + jsonld_business(extra_jsonld) + '</head><body><a class="skip-link" href="#main">Skip to main content</a>'
       + header(active) + '<main id="main">' + body + '</main>' + FOOTER + scripts + '</body></html>')
     with open(filename, 'w', encoding='utf-8') as f:
@@ -422,7 +425,7 @@ about_body = (
  + '<section class="about-band"><div class="container about-band-inner">' + icon('leaf', 'about-leaf') + '<div><h2>Cleaner Spaces.<br><span class=\"lime\">Greater Peace of Mind.</span></h2>'
    '<p>Whether at home or in the office, KLEEN AM! is your trusted partner for a cleaner, healthier environment.</p></div>'
    '<a class="btn" href="booking.html">Book a Cleaning &rarr;</a>'
-   '<span class="about-band-logo">' + LOGO_SVG.replace('viewBox','style="width:64px;height:64px" viewBox') + '</span></div></section>'
+   '<span class="about-band-logo"><img src="/api/email-image?img=icon" alt="" width="512" height="386"></span></div></section>'
  + '<section class="trust-strip"><div class="container trust-strip-inner"><span>' + icon('shield', 'inline-ic') + 'Trusted &amp; Professional</span><span>' + icon('leaf', 'inline-ic') + 'Eco-Friendly Products</span><span>' + icon('clock', 'inline-ic') + 'Flexible Scheduling</span><span>' + icon('pin', 'inline-ic') + 'Ibadan &amp; Beyond</span></div></section>'
 )
 write_page("about.html", "About KLEEN AM! | Cleaning Service in Ibadan, Oyo State",

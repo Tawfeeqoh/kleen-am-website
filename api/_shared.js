@@ -208,7 +208,7 @@ function brandedEmail(opts) {
     /* header */
     '<tr><td style="background:' + GREEN + ';padding:18px 24px;">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' +
-    '<td valign="middle"><img src="' + LOGO_URL + '" width="250" alt="KLEEN AM! Cleaning Services" style="display:block;width:250px;max-width:100%;height:auto;"></td>' +
+    '<td valign="middle"><img src="' + LOGO_URL + '" width="190" alt="KLEEN AM! Cleaning Services" style="display:block;width:190px;max-width:100%;height:auto;"></td>' +
     '<td class="ka-tagline" align="right" valign="middle" style="font-family:Georgia,serif;font-style:italic;font-size:15px;color:#ffffff;">A cleaner home. A healthier you.</td>' +
     '</tr></table></td></tr>' +
     /* headline + hero */
