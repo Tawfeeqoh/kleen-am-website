@@ -93,18 +93,35 @@ async function handler(req, res) {
   }
 
   var label = SERVICE_LABELS[booking.service];
-  var rows = shared.detailRows([
-    ['Reference', booking.reference],
-    ['Name', booking.name],
-    ['Phone', booking.phone],
-    ['Email', booking.email],
-    ['Service', label],
-    ['Area', booking.area],
-    ['Preferred date', booking.date],
-    ['Preferred time', booking.time],
-    ['Details', booking.details],
-    ['Notes', booking.notes]
+  var firstName = booking.name.split(' ')[0];
+  /* details arrives as "Property: Flat; Bedrooms: 2" style text */
+  var detailPairs = booking.details.split(';').map(function (part) {
+    var idx = part.indexOf(':');
+    return idx > 0 ? [part.slice(0, idx).trim(), part.slice(idx + 1).trim()] : ['Details', part.trim()];
+  }).filter(function (r) { return r[1]; });
+  var prettyDate = booking.date;
+  try {
+    prettyDate = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+      .format(new Date(booking.date + 'T12:00:00Z'));
+  } catch (e) { /* keep ISO date */ }
+  var customerRows = [['Service', label]].concat(detailPairs, [
+    ['Date', prettyDate],
+    ['Time', booking.time],
+    ['Area', booking.area + ', Ibadan'],
+    ['Special Instructions', booking.notes]
   ]);
+  var phoneDigits = booking.phone.replace(/\D/g, '').replace(/^0/, '234');
+  var businessRows = [
+    ['Customer', booking.name],
+    ['Phone', '<a href="tel:+' + phoneDigits + '" style="color:#0B5D3B;">' + shared.escapeHtml(booking.phone) + '</a>' +
+      ' &middot; <a href="https://wa.me/' + phoneDigits + '" style="color:#0B5D3B;">WhatsApp</a>', true],
+    ['Email', '<a href="mailto:' + shared.escapeHtml(booking.email) + '" style="color:#0B5D3B;">' +
+      shared.escapeHtml(booking.email) + '</a>', true]
+  ].concat(customerRows);
+  var rowsText = shared.detailRows([['Reference', booking.reference]].concat(
+    [['Name', booking.name], ['Phone', booking.phone], ['Email', booking.email], ['Service', label],
+     ['Area', booking.area], ['Preferred date', booking.date], ['Preferred time', booking.time],
+     ['Details', booking.details], ['Notes', booking.notes]])).text;
 
   var businessEmail = await shared.sendEmail({
     from: shared.BOOKINGS_FROM,
@@ -113,41 +130,50 @@ async function handler(req, res) {
     subject: 'New booking request ' + booking.reference + ': ' + label + ' on ' + booking.date,
     text: 'A new booking request just came in on kleenam.name.ng.\n' +
       'This request is received, not yet confirmed. Please call or WhatsApp the customer to confirm the price, date and time.\n\n' +
-      rows.text + '\n',
-    html: shared.emailShell('New booking request ' + booking.reference,
-      '<p>A new booking request just came in on kleenam.name.ng. This request is <strong>received, not yet confirmed</strong>. ' +
-      'Please call or WhatsApp the customer to confirm the price, date and time.</p>' + rows.html)
+      rowsText + '\n',
+    html: shared.brandedEmail({
+      headline: 'New Booking Request',
+      introHtml: '<p style="margin:0;">A new booking request just came in on kleenam.name.ng. This request is <strong>received, not yet confirmed</strong>. ' +
+        'Please call or WhatsApp the customer to confirm the price, date and time.</p>',
+      cardTitle: 'Booking Details',
+      reference: booking.reference,
+      rows: businessRows,
+      steps: []
+    })
   });
   if (!businessEmail.ok) {
     console.error('Booking email to business failed for reference ' + booking.reference);
     return shared.sendJson(res, 502, { ok: false, error: 'email_send_failed' });
   }
 
-  var firstName = booking.name.split(' ')[0];
   var customerEmail = await shared.sendEmail({
     from: shared.BOOKINGS_FROM,
     to: [booking.email],
     reply_to: shared.CONTACT_EMAIL,
     subject: 'We received your booking request ' + booking.reference + ' - KLEEN AM!',
     text: 'Hello ' + firstName + ',\n\n' +
-      'Thank you. We have received your booking request and your reference is ' + booking.reference + '.\n' +
+      'Thank you for choosing KLEEN AM! We have received your booking request and your reference is ' + booking.reference + '.\n' +
       'This request is received, not yet confirmed. KLEEN AM will confirm by phone or WhatsApp on ' + booking.phone + ' before the visit, including the final price.\n\n' +
-      'Here is what you sent us:\n' + rows.text + '\n\n' +
+      'Here is what you sent us:\n' + rowsText + '\n\n' +
       'If anything needs to change, call or WhatsApp us on ' + shared.BUSINESS_PHONE + ' and mention your reference.\n\n' +
       'KLEEN AM! Cleaning Services, Ibadan\nWe clean am. You enjoy am.\n',
-    html: shared.emailShell('We received your booking request',
-      '<p>Hello ' + shared.escapeHtml(firstName) + ',</p>' +
-      '<p>Thank you. We have received your booking request and your reference is <strong>' +
-      shared.escapeHtml(booking.reference) + '</strong>.</p>' +
-      '<p>This request is <strong>received, not yet confirmed</strong>. KLEEN AM will confirm by phone or WhatsApp on ' +
-      shared.escapeHtml(booking.phone) + ' before the visit, including the final price.</p>' +
-      '<p>Here is what you sent us:</p>' + rows.html +
-      '<p>If anything needs to change, call or WhatsApp us on ' + shared.BUSINESS_PHONE +
-      ' and mention your reference.</p>')
+    html: shared.brandedEmail({
+      headline: 'Booking Request Received!',
+      introHtml: '<p style="margin:0 0 10px;"><strong>Hi ' + shared.escapeHtml(firstName) + ',</strong></p>' +
+        '<p style="margin:0 0 10px;">Thank you for choosing KLEEN AM! We have received your booking request.</p>' +
+        '<p style="margin:0;">This request is <strong>received, not yet confirmed</strong>. We will call or WhatsApp you on ' +
+        shared.escapeHtml(booking.phone) + ' shortly to confirm everything, including the final price.</p>',
+      cardTitle: 'Booking Details',
+      reference: booking.reference,
+      rows: customerRows,
+      steps: [
+        'We call or WhatsApp you to confirm your booking.',
+        'Our team arrives at the agreed time.',
+        'Reach out anytime if you need to change anything.'
+      ]
+    })
   });
   if (!customerEmail.ok) {
-    /* The business has the booking, so the request itself succeeded.
-       Log it and tell the form the customer copy did not go out. */
     console.error('Booking acknowledgement to customer failed for reference ' + booking.reference);
   }
 

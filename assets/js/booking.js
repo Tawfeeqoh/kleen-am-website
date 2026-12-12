@@ -6,7 +6,7 @@
    window.KLEEN_SUPABASE.url and anonKey are set, we also POST to the
    Supabase REST endpoint (table: bookings). A submitted request is
    RECEIVED, not confirmed. KLEEN AM confirms by phone or WhatsApp. */
-var WHATSAPP_NUMBER = '2349079824891';
+var WHATSAPP_NUMBER = '2349079724891';
 var CONTACT_EMAIL = 'contact@kleenam.name.ng';
 var STORE_KEY = 'kleenam_bookings_v1';
 
@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', function () {
     };
     req('fName', 'Please enter your full name.');
     var phoneEl = req('fPhone', 'Please enter your phone number.');
-    if (phoneEl.value.trim() && !validNigerianPhone(phoneEl.value.trim())) { showError(phoneEl, 'Enter a valid Nigerian number, e.g. 0907 982 4891 or +234 907 982 4891.'); ok = false; }
+    if (phoneEl.value.trim() && !validNigerianPhone(phoneEl.value.trim())) { showError(phoneEl, 'Enter a valid Nigerian number, e.g. 0907 972 4891 or +234 907 972 4891.'); ok = false; }
     var emailEl = req('fEmail', 'Please enter your email.');
     if (emailEl.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) { showError(emailEl, 'That email does not look right. Check it and try again.'); ok = false; }
     req('fService', 'Please choose a service.');
@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     if (dup) {
       submitBtn.disabled = false; submitBtn.textContent = 'Confirm Booking';
-      formErr.textContent = 'This booking was already sent a few minutes ago (reference ' + dup.reference + '). If you need to change anything, call or WhatsApp us on +234 907 982 4891.';
+      formErr.textContent = 'This booking was already sent a few minutes ago (reference ' + dup.reference + '). If you need to change anything, call or WhatsApp us on +234 907 972 4891.';
       formErr.classList.add('show'); return;
     }
     existing.push(booking); saveBookings(existing);

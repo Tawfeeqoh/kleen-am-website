@@ -6,7 +6,7 @@ The idea was simple: a proper website for a local cleaning business, where someo
 
 **Live site:** https://kleen-am-website.vercel.app
 **Live domain (to point here):** https://kleenam.name.ng
-**Phone / WhatsApp:** +234 907 982 4891
+**Phone / WhatsApp:** +234 907 972 4891
 **Email:** contact@kleenam.name.ng
 
 > We clean am. You enjoy am.

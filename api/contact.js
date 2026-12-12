@@ -53,12 +53,11 @@ async function handler(req, res) {
   }
 
   var subject = enquiry.subject || 'Enquiry from kleenam.name.ng';
-  var rows = shared.detailRows([
-    ['Name', enquiry.name],
-    ['Email', enquiry.email],
-    ['Service', enquiry.service || 'General enquiry'],
-    ['Subject', subject]
-  ]);
+  var firstName = enquiry.name.split(' ')[0];
+  var rowsText = shared.detailRows([
+    ['Name', enquiry.name], ['Email', enquiry.email],
+    ['Service', enquiry.service || 'General enquiry'], ['Subject', subject]
+  ]).text;
 
   var businessEmail = await shared.sendEmail({
     from: shared.CONTACT_FROM,
@@ -67,18 +66,28 @@ async function handler(req, res) {
     subject: '[Website enquiry] ' + subject,
     text: 'A new enquiry just came in from the contact form on kleenam.name.ng.\n' +
       'Reply to this email to answer the customer directly.\n\n' +
-      rows.text + '\n\nMessage:\n' + enquiry.message + '\n',
-    html: shared.emailShell('New website enquiry',
-      '<p>A new enquiry just came in from the contact form on kleenam.name.ng. ' +
-      'Reply to this email to answer the customer directly.</p>' + rows.html +
-      '<p style="white-space:pre-wrap">' + shared.escapeHtml(enquiry.message) + '</p>')
+      rowsText + '\n\nMessage:\n' + enquiry.message + '\n',
+    html: shared.brandedEmail({
+      headline: 'New Website Enquiry',
+      introHtml: '<p style="margin:0;">A new enquiry just came in from the contact form on kleenam.name.ng. ' +
+        'Reply to this email to answer the customer directly.</p>',
+      cardTitle: 'Enquiry Details',
+      rows: [
+        ['Name', enquiry.name],
+        ['Email', '<a href="mailto:' + shared.escapeHtml(enquiry.email) + '" style="color:#0B5D3B;">' +
+          shared.escapeHtml(enquiry.email) + '</a>', true],
+        ['Service', enquiry.service || 'General enquiry'],
+        ['Subject', subject]
+      ],
+      quoteHtml: shared.escapeHtml(enquiry.message),
+      steps: []
+    })
   });
   if (!businessEmail.ok) {
     console.error('Contact enquiry email to business failed');
     return shared.sendJson(res, 502, { ok: false, error: 'email_send_failed' });
   }
 
-  var firstName = enquiry.name.split(' ')[0];
   var ackEmail = await shared.sendEmail({
     from: shared.CONTACT_FROM,
     to: [enquiry.email],
@@ -86,12 +95,23 @@ async function handler(req, res) {
     subject: 'We received your message - KLEEN AM!',
     text: 'Hello ' + firstName + ',\n\n' +
       'Thank you for writing to KLEEN AM! Cleaning Services. We have received your message and we will get back to you as soon as we can.\n\n' +
+      'Your message:\n' + enquiry.message + '\n\n' +
       'If it is urgent, call or WhatsApp us on ' + shared.BUSINESS_PHONE + '.\n\n' +
       'KLEEN AM! Cleaning Services, Ibadan\nWe clean am. You enjoy am.\n',
-    html: shared.emailShell('We received your message',
-      '<p>Hello ' + shared.escapeHtml(firstName) + ',</p>' +
-      '<p>Thank you for writing to KLEEN AM! Cleaning Services. We have received your message and we will get back to you as soon as we can.</p>' +
-      '<p>If it is urgent, call or WhatsApp us on ' + shared.BUSINESS_PHONE + '.</p>')
+    html: shared.brandedEmail({
+      headline: 'Message Received!',
+      introHtml: '<p style="margin:0 0 10px;"><strong>Hi ' + shared.escapeHtml(firstName) + ',</strong></p>' +
+        '<p style="margin:0;">Thank you for writing to KLEEN AM! Cleaning Services. We have received your message ' +
+        'and we will get back to you as soon as we can.</p>',
+      cardTitle: 'Your Message',
+      rows: [['Service', enquiry.service || 'General enquiry'], ['Subject', subject]],
+      quoteHtml: shared.escapeHtml(enquiry.message),
+      steps: [
+        'We read your message and reply by email.',
+        'Need us faster? Call or WhatsApp anytime.',
+        'Ready to book? Use the booking form on our website.'
+      ]
+    })
   });
   if (!ackEmail.ok) {
     console.error('Contact acknowledgement email failed');

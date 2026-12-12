@@ -2,9 +2,9 @@
 """Generate KLEEN AM! static site. Run: python3 build.py (writes *.html in this folder)."""
 import os
 BASE = "https://kleenam.name.ng"
-PHONE = "+234 907 982 4891"
-PHONE_TEL = "tel:+2349079824891"
-WA = "https://wa.me/2349079824891"
+PHONE = "+234 907 972 4891"
+PHONE_TEL = "tel:+2349079724891"
+WA = "https://wa.me/2349079724891"
 EMAIL = "contact@kleenam.name.ng"
 
 # Consistent inline SVG icon set (stroke icons, currentColor). No emoji icons anywhere.
@@ -68,7 +68,7 @@ FOOTER = ('<footer class="site-footer"><div class="container"><div class="footer
  '<div class="footer-brand">' + logo() + '</div>'
  '<nav class="footer-nav" aria-label="Footer navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>'
  '<div class="footer-contact"><span class="footer-place">' + icon('pin', 'inline-ic') + 'Ibadan and beyond</span>'
- '<a class="footer-phone" href="tel:+2349079824891">' + icon('phone', 'inline-ic') + '+234 907 982 4891</a></div>'
+ '<a class="footer-phone" href="tel:+2349079724891">' + icon('phone', 'inline-ic') + '+234 907 972 4891</a></div>'
  '<p class="script">Kleen Am... <span class="lime">because you deserve it.</span></p></div>'
  '<p class="footer-copy">&copy; <span data-year>2026</span> KLEEN AM! Cleaning Services, Ibadan, Oyo State, Nigeria.</p>'
  '</div></footer>'
@@ -77,7 +77,7 @@ FOOTER = ('<footer class="site-footer"><div class="container"><div class="footer
 def jsonld_business(extra=""):
     return ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"CleaningService",'
             '"name":"KLEEN AM! Cleaning Services","alternateName":"KLEEN AM","url":"https://kleenam.name.ng",'
-            '"email":"contact@kleenam.name.ng","telephone":"+2349079824891",'
+            '"email":"contact@kleenam.name.ng","telephone":"+2349079724891",'
             '"slogan":"We clean am. You enjoy am.",'
             '"description":"KLEEN AM! is a cleaning service in Ibadan, Oyo State, Nigeria, offering home cleaning, office cleaning, deep cleaning, upholstery cleaning and move-in / move-out cleaning.",'
             '"areaServed":[{"@type":"City","name":"Ibadan"},{"@type":"State","name":"Oyo State"},{"@type":"Country","name":"Nigeria"}],'
@@ -88,7 +88,7 @@ def jsonld_business(extra=""):
 def service_jsonld(name, desc, url):
     return ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service",'
             '"name":"' + name + '","description":"' + desc + '",'
-            '"url":"' + url + '","provider":{"@type":"CleaningService","name":"KLEEN AM! Cleaning Services","telephone":"+2349079824891","email":"contact@kleenam.name.ng"},'
+            '"url":"' + url + '","provider":{"@type":"CleaningService","name":"KLEEN AM! Cleaning Services","telephone":"+2349079724891","email":"contact@kleenam.name.ng"},'
             '"areaServed":{"@type":"City","name":"Ibadan"},"serviceType":"' + name + '"}</script>')
 
 def faq_jsonld(qa):
@@ -195,7 +195,7 @@ home_body = (
  + why_section() + how_section()
  + areas_section()
  + faq_html([
-   ("Who provides home cleaning in Ibadan?", "KLEEN AM! Cleaning Services provides home cleaning across Ibadan, Oyo State. Book on this website, or call or WhatsApp +234 907 982 4891, and we will confirm your booking by phone or WhatsApp."),
+   ("Who provides home cleaning in Ibadan?", "KLEEN AM! Cleaning Services provides home cleaning across Ibadan, Oyo State. Book on this website, or call or WhatsApp +234 907 972 4891, and we will confirm your booking by phone or WhatsApp."),
    ("How much does it cost to clean a two-bedroom apartment in Ibadan?", "A single regular home cleaning visit for a 2-bedroom home is ₦22,000. A deep cleaning visit for a 2-bedroom home is ₦40,000. Prices are confirmed before the visit."),
    ("How do I book a cleaner in Ibadan?", "Go to the booking page, choose your service, tell us your area, date and time, and send the request. We will call or WhatsApp you to confirm. A request is not a confirmed appointment until we confirm it."),
    ("Do you clean in Bodija, Akobo, Ring Road and other parts of Ibadan?", "We work across Ibadan, including Bodija, Akobo, Ring Road, Challenge, Oluyole, Jericho, Apata, Moniya, Eleyele and Ologuneru. Confirm your area when you book and we will confirm if we can come."),
@@ -204,7 +204,7 @@ home_body = (
  + cta_band("Ready to book a cleaning?")
 )
 write_page("index.html", "KLEEN AM! Cleaning Services in Ibadan | Home, Office, Deep & Sofa Cleaning",
- "KLEEN AM! is a cleaning service in Ibadan, Oyo State. Home cleaning, office cleaning, deep cleaning, sofa and upholstery cleaning, and move-in / move-out cleaning. Book online or call +234 907 982 4891.",
+ "KLEEN AM! is a cleaning service in Ibadan, Oyo State. Home cleaning, office cleaning, deep cleaning, sofa and upholstery cleaning, and move-in / move-out cleaning. Book online or call +234 907 972 4891.",
  BASE + "/", "index.html", home_body, extra_jsonld=',"hasOfferCatalog":{"@type":"OfferCatalog","name":"Cleaning services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Home Cleaning"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Office Cleaning"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Deep Cleaning"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Upholstery Cleaning"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Move-in / Move-out Cleaning"}}]}')
 
 # ---------------- SERVICES OVERVIEW ----------------
@@ -273,7 +273,7 @@ def svc_band(label, slug):
                 '<a class="btn" href="booking.html?service=office">Book Now &rarr;</a></div></section>')
     taglines = {"Deep Cleaning": "A deeper clean. A healthier you.", "Upholstery Cleaning": "A cleaner home. A healthier you.", "Move-in / Move-out Cleaning": "A fresh start, in a clean space."}
     return ('<section class="bottom-band"><div class="container bottom-band-inner"><div class="band-text">' + icon('leaf', 'band-leaf') + '<p class="band-tagline">' + taglines.get(label, "A cleaner home. A healthier you.") + '</p></div>'
-            '<a class="band-phone" href="tel:+2349079824891">' + icon('phone', 'inline-ic') + '+234 907 982 4891</a></div></section>')
+            '<a class="band-phone" href="tel:+2349079724891">' + icon('phone', 'inline-ic') + '+234 907 972 4891</a></div></section>')
 
 def service_page(fname, title, desc, canonical, label, h1, lead, img, alt, intro, included, pricing_html, faq, service_name, service_desc):
     crumbs = '<a href="index.html">Home</a> &gt; <a href="services.html">Services</a> &gt; <span class="current">' + label + '</span>'
@@ -309,7 +309,7 @@ def service_page(fname, title, desc, canonical, label, h1, lead, img, alt, intro
 
 service_page("home-cleaning.html",
  "Home Cleaning in Ibadan | Regular House Cleaning Prices | KLEEN AM!",
- "Regular home cleaning in Ibadan from ₦10,000 for a studio, ₦15,000 for 1 bedroom, ₦22,000 for 2 bedrooms, ₦30,000 for 3 bedrooms and ₦40,000 for 4 bedrooms. Book online or call +234 907 982 4891.",
+ "Regular home cleaning in Ibadan from ₦10,000 for a studio, ₦15,000 for 1 bedroom, ₦22,000 for 2 bedrooms, ₦30,000 for 3 bedrooms and ₦40,000 for 4 bedrooms. Book online or call +234 907 972 4891.",
  BASE + "/home-cleaning", "Home Cleaning", "Home <span class=\"lime\">Cleaning</span>",
  "A fresher, cleaner home for you and your family.",
  "https://images.pexels.com/photos/6197046/pexels-photo-6197046.jpeg?auto=compress&cs=tinysrgb&w=1200", "A woman in orange gloves wiping a table in a bright living room",
@@ -436,10 +436,10 @@ contact_body = (
    "https://images.pexels.com/photos/7513111/pexels-photo-7513111.jpeg?auto=compress&cs=tinysrgb&w=1200", "Rubber gloves, a cloth and a spray bottle on a table",
    '<a href="index.html">Home</a> &gt; <span class="current">Contact</span>')
  + '<section class="section"><div class="container"><div class="grid-2"><div><h2>Contact Information</h2><p>Reach us through any of the channels below.</p>'
-   '<ul class="icon-list"><li>' + icon('phone') + '<span><strong><a href="tel:+2349079824891">+234 907 982 4891</a></strong>Call or WhatsApp</span></li>'
+   '<ul class="icon-list"><li>' + icon('phone') + '<span><strong><a href="tel:+2349079724891">+234 907 972 4891</a></strong>Call or WhatsApp</span></li>'
    '<li>' + icon('mail') + '<span><strong><a href="mailto:contact@kleenam.name.ng">contact@kleenam.name.ng</a></strong>Send us an email</span></li>'
    '<li>' + icon('pin') + '<span><strong>Ibadan and Beyond</strong>Serving homes and businesses in Ibadan, Oyo State</span></li></ul>'
-   '<p style="margin-top:1rem"><a class="btn dark" href="https://wa.me/2349079824891">Chat on WhatsApp &rarr;</a></p>'
+   '<p style="margin-top:1rem"><a class="btn dark" href="https://wa.me/2349079724891">Chat on WhatsApp &rarr;</a></p>'
    '<p class="follow-title"><strong>Follow Us</strong></p><div class="follow-us">'
    '<a href="#" aria-label="KLEEN AM on Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3" fill="#fff"/></svg></a>'
    '<a href="#" aria-label="KLEEN AM on X"><svg viewBox="0 0 24 24"><path d="M4 4 L20 20 M20 4 L4 20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></a>'
@@ -463,8 +463,8 @@ contact_body = (
    '<div class="map-cta"><h2>Let&rsquo;s Keep<br><span class=\"lime\">Your Space Clean!</span></h2><p>Book a cleaning today and enjoy a fresher, healthier environment.</p><a class="btn" href="booking.html">Book a Cleaning &rarr;</a></div>'
    '</div></section>'
 )
-write_page("contact.html", "Contact KLEEN AM! Cleaning Services in Ibadan | +234 907 982 4891",
- "Contact KLEEN AM! Cleaning Services in Ibadan: call or WhatsApp +234 907 982 4891, email contact@kleenam.name.ng, or send an enquiry. Serving homes and businesses across Ibadan.",
+write_page("contact.html", "Contact KLEEN AM! Cleaning Services in Ibadan | +234 907 972 4891",
+ "Contact KLEEN AM! Cleaning Services in Ibadan: call or WhatsApp +234 907 972 4891, email contact@kleenam.name.ng, or send an enquiry. Serving homes and businesses across Ibadan.",
  BASE + "/contact", "contact.html", contact_body, scripts='<script src="assets/js/booking.js"></script>')
 
 # ---------------- BOOKING ----------------
@@ -492,7 +492,7 @@ booking_body = (
    '<div class="cond-fields" id="cond-move"><label for="fMoveType">Move-in or move-out?</label><select id="fMoveType"><option value="">Select one</option><option>Move-in cleaning</option><option>Move-out cleaning</option></select><p class="field-error" data-error-for="fMoveType"></p><label for="fPropertyType3">Property type</label><select id="fPropertyType3"><option value="">Select property type</option><option>Studio / Self-contained</option><option>Flat</option><option>House</option><option>Duplex</option></select><label for="fBedrooms3">Bedroom count</label><select id="fBedrooms3"><option value="">Select bedrooms</option><option>Studio / Self-contained</option><option>1 Bedroom</option><option>2 Bedrooms</option><option>3 Bedrooms</option><option>4 Bedrooms</option><option>5+ Bedrooms</option></select><label for="fCondition2">Property condition</label><select id="fCondition2"><option value="">Select condition</option><option>Empty and fairly clean</option><option>Needs a proper clean</option><option>Heavy dirt / stains</option><option>After renovation</option></select><label for="fSizeMove">Approximate size</label><div class="size-input"><input id="fSizeMove" type="number" min="0" inputmode="numeric" placeholder="e.g. 85"><span>m&sup2;</span></div></div>'
    '<h3 class="subhead">Your details</h3>'
    '<div class="form-row"><div><label for="fName">Full name</label><input id="fName" autocomplete="name" required><p class="field-error" data-error-for="fName"></p></div>'
-   '<div><label for="fPhone">Phone number</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="0907 982 4891" required><p class="field-error" data-error-for="fPhone"></p></div></div>'
+   '<div><label for="fPhone">Phone number</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="0907 972 4891" required><p class="field-error" data-error-for="fPhone"></p></div></div>'
    '<label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" required><p class="field-error" data-error-for="fEmail"></p>'
    '<label for="fArea">Location / area in Ibadan</label><input id="fArea" placeholder="e.g. Bodija, Akobo, Ring Road" required><p class="field-error" data-error-for="fArea"></p>'
    '<h2 class="step-title">' + icon('calendar', 'step-ic') + '3. Preferred Date &amp; Time</h2><p class="step-sub">When would you like us to come?</p>'
@@ -518,12 +518,12 @@ booking_body = (
    '<li>' + icon('clock') + '<span><strong>Flexible Scheduling</strong>Book at your convenience.</span></li>'
    '<li>' + icon('star') + '<span><strong>Satisfaction Guaranteed</strong>We are not happy until you are.</span></li></ul></div>'
    '<div class="panel-green booking-panel"><h3 style="color:#fff">Cleaner Space.<br><span class="lime">Healthier You.</span></h3>'
-   '<p style="color:#d7e8dd">Questions? Call or WhatsApp <a href="tel:+2349079824891" style="color:#fff">+234 907 982 4891</a> or email <a href="mailto:contact@kleenam.name.ng" style="color:#fff">contact@kleenam.name.ng</a>.</p></div></aside>'
+   '<p style="color:#d7e8dd">Questions? Call or WhatsApp <a href="tel:+2349079724891" style="color:#fff">+234 907 972 4891</a> or email <a href="mailto:contact@kleenam.name.ng" style="color:#fff">contact@kleenam.name.ng</a>.</p></div></aside>'
    '</div></div></div></section>'
  + faq_html([
    ("How do I book a cleaner in Ibadan?", "Choose your service on this page, fill in your name, phone, area, date and time, and send the request. We will call or WhatsApp you to confirm. A request is not a confirmed appointment until we confirm it."),
    ("Do I pay when I book?", "No. No payment is taken when you book. We confirm the price with you first, by phone or WhatsApp."),
-   ("What if I need to change or cancel my booking?", "Call or WhatsApp +234 907 982 4891 with your booking reference and we will sort it out."),
+   ("What if I need to change or cancel my booking?", "Call or WhatsApp +234 907 972 4891 with your booking reference and we will sort it out."),
    ("How much does it cost to clean a two-bedroom apartment in Ibadan?", "A single regular home cleaning visit for a 2-bedroom home is ₦22,000. A deep cleaning visit for a 2-bedroom home is ₦40,000."),
    ("How do I book sofa cleaning in Ibadan?", "Choose Upholstery Cleaning, list your sofas and chairs, and send the request. We will confirm your price before the visit."),
  ])
@@ -541,7 +541,7 @@ def _faq_ld(qa):
     items = ",".join('{"@type":"Question","name":' + _json.dumps(q) + ',"acceptedAnswer":{"@type":"Answer","text":' + _json.dumps(a) + '}}' for q, a in qa)
     return '<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[' + items + ']}</script>'
 for _fname, _qa in [
-    ("index.html", [("Who provides home cleaning in Ibadan?", "KLEEN AM! Cleaning Services provides home cleaning across Ibadan, Oyo State. Book on this website, or call or WhatsApp +234 907 982 4891, and we will confirm your booking by phone or WhatsApp."), ("How much does it cost to clean a two-bedroom apartment in Ibadan?", "A single regular home cleaning visit for a 2-bedroom home is ₦22,000. A deep cleaning visit for a 2-bedroom home is ₦40,000. Prices are confirmed before the visit.")]),
+    ("index.html", [("Who provides home cleaning in Ibadan?", "KLEEN AM! Cleaning Services provides home cleaning across Ibadan, Oyo State. Book on this website, or call or WhatsApp +234 907 972 4891, and we will confirm your booking by phone or WhatsApp."), ("How much does it cost to clean a two-bedroom apartment in Ibadan?", "A single regular home cleaning visit for a 2-bedroom home is ₦22,000. A deep cleaning visit for a 2-bedroom home is ₦40,000. Prices are confirmed before the visit.")]),
     ("booking.html", [("How do I book a cleaner in Ibadan?", "Choose your service on this page, fill in your name, phone, area, date and time, and send the request. We will call or WhatsApp you to confirm. A request is not a confirmed appointment until we confirm it."), ("Do I pay when I book?", "No. No payment is taken when you book. We confirm the price with you first, by phone or WhatsApp.")]),
 ]:
     _t = open(_fname, encoding="utf-8").read()
