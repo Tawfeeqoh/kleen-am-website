@@ -113,6 +113,21 @@ def hero(page_label, h1, lead, img, alt):
             '<div class="hero-img"><img src="' + img + '" alt="' + alt + '" fetchpriority="high"></div></div></div></section>'
             '<div class="hero-curve" aria-hidden="true"><svg viewBox="0 0 1200 72" preserveAspectRatio="none"><path d="M0 72 C 300 4 900 4 1200 72 L1200 72 L0 72 Z" fill="#fff"/></svg></div>')
 
+def video_hero():
+    # Homepage hero: owner's cinematic video full-bleed, minimal overlay only.
+    return ('<section class="hero hero-video">'
+            '<video class="hero-video-media" autoplay muted loop playsinline preload="auto" '
+            'poster="/api/hero-video?poster=1" aria-label="KLEEN AM cleaning video: water, soap and a mop at work">'
+            '<source src="/api/hero-video" type="video/mp4"></video>'
+            '<div class="hero-video-shade" aria-hidden="true"></div>'
+            '<div class="container hero-video-inner"><div class="hero-video-copy">'
+            '<p class="eyebrow">KLEEN AM! Cleaning Services, Ibadan</p>'
+            '<h1>We clean am.<br><span class="lime">You enjoy am.</span></h1>'
+            '<div class="hero-actions"><a class="btn" href="booking.html">Book a Cleaning &rarr;</a>'
+            '<a class="link-under" href="services.html">Explore our services</a></div>'
+            '</div></div></section>'
+            '<div class="hero-curve hero-video-curve" aria-hidden="true"><svg viewBox="0 0 1200 72" preserveAspectRatio="none"><path d="M0 72 C 300 4 900 4 1200 72 L1200 72 L0 72 Z" fill="#fff"/></svg></div>')
+
 def page_hero(page_label, h1, lead, img, alt, crumbs):
     eyebrow = ('<p class="eyebrow">' + page_label + '</p>') if page_label else ''
     return ('<section class="hero"><div class="container"><div class="hero-grid"><div class="hero-copy">'
@@ -170,9 +185,7 @@ def how_section():
 
 # ---------------- HOMEPAGE ----------------
 home_body = (
- hero("KLEEN AM! Cleaning Services", "A cleaner space.<br><span class=\"lime\">More room to enjoy life.</span>",
-      "Home and business cleaning across Ibadan, done with care and attention.",
-      "https://images.pexels.com/photos/6197046/pexels-photo-6197046.jpeg?auto=compress&cs=tinysrgb&w=1200", "A woman in orange gloves wiping a table in a bright living room")
+ video_hero()
  + '<nav class="service-strip" aria-label="Services"><a href="home-cleaning.html">' + icon('home') + '<strong>Home Cleaning</strong><span>A fresh, spotless home.</span></a>'
    '<a href="office-cleaning.html">' + icon('building') + '<strong>Office Cleaning</strong><span>A healthier workspace.</span></a>'
    '<a href="deep-cleaning.html">' + icon('sparkles') + '<strong>Deep Cleaning</strong><span>A deeper level of clean.</span></a>'
