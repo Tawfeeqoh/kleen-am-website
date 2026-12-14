@@ -150,7 +150,7 @@ def write_page(filename, title, desc, canonical, active, body, scripts="", extra
       '<meta name="geo.region" content="NG-OY"><meta name="geo.placename" content="Ibadan">'
       '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
       '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">'
-      '<link rel="stylesheet" href="assets/css/style.css">'
+      '<link rel="stylesheet" href="assets/css/style.css?v=20261214">'
       '<link rel="icon" type="image/png" sizes="192x192" href="/api/email-image?img=favicon">'
       '<link rel="apple-touch-icon" sizes="180x180" href="/api/email-image?img=apple">'
       + jsonld_business(extra_jsonld) + '</head><body><a class="skip-link" href="#main">Skip to main content</a>'

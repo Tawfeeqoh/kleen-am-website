@@ -402,3 +402,35 @@ details p{margin-top:.6rem;color:var(--muted)}
  .hero-video-media{display:none}
  .hero-video{background:var(--green-deep) url("/api/hero-video?poster=1") center/cover no-repeat}
 }
+
+/* ---- Mobile UI fix 14 Dec 2026: header, tables, calculator forms, overflow ---- */
+html,body{overflow-x:clip;max-width:100%}
+img,video,svg,table{max-width:100%}
+.container{min-width:0}
+.svc-body>*,.grid-2>*,.grid-3>*,.grid-2-1>*,.grid-1-2>*,.form-row>*,.booking-grid>*,.home-split>*,.split>*,.about-grid>*,.map-band-inner>*,.card-body{min-width:0}
+.site-header{width:100%}
+.header-inner{width:min(1180px,92%)}
+.hamburger{margin-left:auto;padding:.4rem;flex:none}
+.price-table{table-layout:fixed;width:100%}
+.price-table th,.price-table td{overflow-wrap:break-word;word-break:normal;white-space:normal}
+.price-table td:last-child{white-space:normal}
+.summary-table{table-layout:fixed}
+.summary-table th,.summary-table td{overflow-wrap:break-word}
+.calculator label{display:block;font-weight:700;margin:.9rem 0 .35rem;font-size:.95rem}
+.calculator input,.calculator select,.calculator textarea{width:100%;max-width:100%;min-width:0;padding:.85rem .95rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.calculator input:focus,.calculator select:focus,.calculator textarea:focus{outline:3px solid rgba(217,255,79,.7);border-color:var(--green)}
+form input,form select,form textarea{max-width:100%;min-width:0;font-size:16px}
+.band-text{min-width:min(260px,100%)}
+.btn{max-width:100%}
+@media(max-width:900px){
+ .nav-cta{display:none}
+ .hamburger{order:3;margin-left:auto}
+ .main-nav{order:4}
+}
+@media(max-width:560px){
+ .price-table th,.price-table td{padding:.7rem .55rem;font-size:.9rem;line-height:1.35}
+ .calculator{padding:1.1rem}
+ .calculator .form-row{grid-template-columns:1fr 1fr;gap:.7rem}
+ .admin-table{display:block;overflow-x:auto}
+ .footer-phone,.band-phone{white-space:normal}
+}
