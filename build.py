@@ -50,23 +50,24 @@ def icon(name, cls="ic"):
 LOGO_SVG = """<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 32 L32 12 L54 32 V56 H10 Z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><rect x="26" y="36" width="13" height="13" fill="#D9FF4F"/><path d="M32.5 36v13M26 42.5h13" stroke="#0B5D3B" stroke-width="1.6"/><path d="M45 57c8-1 14-8 15-19-9 1-15 8-15 19z" fill="#D9FF4F"/><path d="M46 55c3-6 7-11 12-14" fill="none" stroke="#0B5D3B" stroke-width="1.6" stroke-linecap="round"/></svg>"""
 
 def logo():
-    return ('<a class="logo" href="index.html" aria-label="KLEEN AM! Cleaning Services, home">'
+    return ('<a class="logo" href="/" aria-label="KLEEN AM! Cleaning Services, home">'
             '<img class="logo-img" src="/api/email-image?img=lockup" alt="KLEEN AM! Cleaning Services" width="900" height="613"></a>')
 
 def header(active):
     def a(page, label):
         cls = ' class="active"' if page == active else ''
-        return f'<a href="{page}"{cls}>{label}</a>'
+        href='/' if page=='index.html' else '/'+page[:-5]
+        return f'<a href="{href}"{cls}>{label}</a>'
     return ('<header class="site-header"><div class="container header-inner">' + logo() +
             '<button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">' + icon('menu', 'menu-ic') + '</button>'
             '<nav class="main-nav" id="mainNav" aria-label="Main navigation">'
             + a('index.html','Home') + a('services.html','Services') + a('about.html','About') + a('contact.html','Contact') +
-            '</nav><div class="nav-cta"><a class="btn" href="booking.html">Book a Cleaning &rarr;</a></div>'
+            '</nav><div class="nav-cta"><a class="btn" href="/booking">Book a Cleaning &rarr;</a></div>'
             '</div></header>')
 
 FOOTER = ('<footer class="site-footer"><div class="container"><div class="footer-row">'
  '<div class="footer-brand">' + logo() + '</div>'
- '<nav class="footer-nav" aria-label="Footer navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>'
+ '<nav class="footer-nav" aria-label="Footer navigation"><a href="/">Home</a><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a></nav>'
  '<div class="footer-contact"><span class="footer-place">' + icon('pin', 'inline-ic') + 'Ibadan and beyond</span>'
  '<a class="footer-phone" href="tel:+2349079724891">' + icon('phone', 'inline-ic') + '+234 907 972 4891</a></div>'
  '<p class="script">Kleen Am... <span class="lime">because you deserve it.</span></p></div>'
@@ -82,7 +83,7 @@ def jsonld_business(extra=""):
             '"description":"KLEEN AM! is a cleaning service in Ibadan, Oyo State, Nigeria, offering home cleaning, office cleaning, deep cleaning, upholstery cleaning and move-in / move-out cleaning.",'
             '"areaServed":[{"@type":"City","name":"Ibadan"},{"@type":"State","name":"Oyo State"},{"@type":"Country","name":"Nigeria"}],'
             '"address":{"@type":"PostalAddress","addressLocality":"Ibadan","addressRegion":"Oyo State","addressCountry":"NG"},'
-            '"priceRange":"₦₦","currenciesAccepted":"NGN"'
+            '"priceRange":"₦₦","currenciesAccepted":"NGN","sameAs":["https://www.tiktok.com/@kleenamcleaning"]'
             + extra + '}</script>')
 
 def service_jsonld(name, desc, url):
@@ -103,13 +104,13 @@ def faq_html(qa):
 
 def cta_band(title, text="Book a cleaning today and come back to a fresher, healthier space."):
     return ('<section class="trust-band"><div class="container"><div><h3>' + title + '</h3><p>' + text + '</p></div>'
-            '<a class="btn" href="booking.html">Book Now &rarr;</a></div></section>')
+            '<a class="btn" href="/booking">Book Now &rarr;</a></div></section>')
 
 def hero(page_label, h1, lead, img, alt):
     return ('<section class="hero"><div class="container"><div class="hero-grid"><div class="hero-copy">'
             '<p class="eyebrow">' + page_label + '</p><h1>' + h1 + '</h1><p class="lead">' + lead + '</p>'
-            '<div class="hero-actions"><a class="btn" href="booking.html">Book a Cleaning &rarr;</a>'
-            '<a class="link-under" href="services.html">Explore our services</a></div></div>'
+            '<div class="hero-actions"><a class="btn" href="/booking">Book a Cleaning &rarr;</a>'
+            '<a class="link-under" href="/services">Explore our services</a></div></div>'
             '<div class="hero-img"><img src="' + img + '" alt="' + alt + '" fetchpriority="high"></div></div></div></section>'
             '<div class="hero-curve" aria-hidden="true"><svg viewBox="0 0 1200 72" preserveAspectRatio="none"><path d="M0 72 C 300 4 900 4 1200 72 L1200 72 L0 72 Z" fill="#fff"/></svg></div>')
 
@@ -123,8 +124,8 @@ def video_hero():
             '<div class="container hero-video-inner"><div class="hero-video-copy">'
             '<p class="eyebrow">KLEEN AM! Cleaning Services, Ibadan</p>'
             '<h1>We clean am.<br><span class="lime">You enjoy am.</span></h1>'
-            '<div class="hero-actions"><a class="btn" href="booking.html">Book a Cleaning &rarr;</a>'
-            '<a class="link-under" href="services.html">Explore our services</a></div>'
+            '<div class="hero-actions"><a class="btn" href="/booking">Book a Cleaning &rarr;</a>'
+            '<a class="link-under" href="/services">Explore our services</a></div>'
             '</div></div></section>'
             '<div class="hero-curve hero-video-curve" aria-hidden="true"><svg viewBox="0 0 1200 72" preserveAspectRatio="none"><path d="M0 72 C 300 4 900 4 1200 72 L1200 72 L0 72 Z" fill="#fff"/></svg></div>')
 
@@ -186,27 +187,27 @@ def how_section():
 # ---------------- HOMEPAGE ----------------
 home_body = (
  video_hero()
- + '<nav class="service-strip" aria-label="Services"><a href="home-cleaning.html">' + icon('home') + '<strong>Home Cleaning</strong><span>A fresh, spotless home.</span></a>'
-   '<a href="office-cleaning.html">' + icon('building') + '<strong>Office Cleaning</strong><span>A healthier workspace.</span></a>'
-   '<a href="deep-cleaning.html">' + icon('sparkles') + '<strong>Deep Cleaning</strong><span>A deeper level of clean.</span></a>'
-   '<a href="upholstery-cleaning.html">' + icon('sofa') + '<strong>Upholstery Cleaning</strong><span>Clean furniture, longer life.</span></a></nav>'
+ + '<nav class="service-strip" aria-label="Services"><a href="/home-cleaning">' + icon('home') + '<strong>Home Cleaning</strong><span>A fresh, spotless home.</span></a>'
+   '<a href="/office-cleaning">' + icon('building') + '<strong>Office Cleaning</strong><span>A healthier workspace.</span></a>'
+   '<a href="/deep-cleaning">' + icon('sparkles') + '<strong>Deep Cleaning</strong><span>A deeper level of clean.</span></a>'
+   '<a href="/upholstery-cleaning">' + icon('sofa') + '<strong>Upholstery Cleaning</strong><span>Clean furniture, longer life.</span></a></nav>'
  + '<section class="section"><div class="container"><div class="home-split"><div class="split"><div class="photo"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80&auto=format&fit=crop" alt="A clean, bright living room with a grey sofa and plants in Ibadan"></div>'
    '<div class="panel-pale"><p class="kicker">We clean am. You enjoy am.</p><h2>We clean am.<br>You enjoy am.</h2>'
    '<p>KLEEN AM! is a professional cleaning service committed to giving you a cleaner, healthier and more comfortable space. '
    'Whether it is your flat, your family house or your office, we handle the cleaning so you can focus on other things.</p>'
-   '<a class="btn dark" href="about.html">Learn more &rarr;</a></div></div>'
+   '<a class="btn dark" href="/about">Learn more &rarr;</a></div></div>'
    '<div class="panel-lime home-price-panel"><h3>Straightforward pricing for everyday cleaning.</h3>'
    '<p>Get clear, honest pricing for the services you need. Home cleaning starts at &#8358;10,000 for a studio or self-contained apartment.</p>'
-   '<p><a href="home-cleaning.html" style="font-weight:800;color:var(--green-deep)">View prices &rarr;</a></p></div></div></div></section>'
+   '<p><a href="/home-cleaning" style="font-weight:800;color:var(--green-deep)">View prices &rarr;</a></p></div></div></div></section>'
  + '<section class="section tint"><div class="container"><div class="section-head"><p class="kicker">Our services</p><h2>What we clean, and how</h2>'
    '<p>Five services, each with its own scope and price. No hidden charges, and we confirm the price with you before we come.</p></div>'
    '<div class="grid-3">'
-   '<article class="card"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80&auto=format&fit=crop" alt="Clean living room after home cleaning in Ibadan"><div class="card-body"><h3>Home Cleaning</h3><p>Regular cleaning for flats and houses, dusting, sweeping, mopping, kitchen and bathroom.</p><a class="learn" href="home-cleaning.html">Learn more <span class="dot">&rarr;</span></a></div></article>'
-   '<article class="card"><img src="https://images.pexels.com/photos/10567271/pexels-photo-10567271.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="A cleaner spraying and wiping an office desk"><div class="card-body"><h3>Office Cleaning</h3><p>Desks, floors, common areas and washrooms, so your team can work in a clean space.</p><a class="learn" href="office-cleaning.html">Learn more <span class="dot">&rarr;</span></a></div></article>'
-   '<article class="card"><img src="https://images.pexels.com/photos/6197108/pexels-photo-6197108.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Cleaners deep cleaning a home together"><div class="card-body"><h3>Deep Cleaning</h3><p>A deeper level of clean for lasting freshness, for homes that need more than a regular clean.</p><a class="learn" href="deep-cleaning.html">Learn more <span class="dot">&rarr;</span></a></div></article>'
+   '<article class="card"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80&auto=format&fit=crop" alt="Clean living room after home cleaning in Ibadan"><div class="card-body"><h3>Home Cleaning</h3><p>Regular cleaning for flats and houses, dusting, sweeping, mopping, kitchen and bathroom.</p><a class="learn" href="/home-cleaning">Learn more <span class="dot">&rarr;</span></a></div></article>'
+   '<article class="card"><img src="https://images.pexels.com/photos/10567271/pexels-photo-10567271.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="A cleaner spraying and wiping an office desk"><div class="card-body"><h3>Office Cleaning</h3><p>Desks, floors, common areas and washrooms, so your team can work in a clean space.</p><a class="learn" href="/office-cleaning">Learn more <span class="dot">&rarr;</span></a></div></article>'
+   '<article class="card"><img src="https://images.pexels.com/photos/6197108/pexels-photo-6197108.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Cleaners deep cleaning a home together"><div class="card-body"><h3>Deep Cleaning</h3><p>A deeper level of clean for lasting freshness, for homes that need more than a regular clean.</p><a class="learn" href="/deep-cleaning">Learn more <span class="dot">&rarr;</span></a></div></article>'
    '</div><div class="grid-2" style="margin-top:1.4rem">'
-   '<article class="card"><img src="https://images.pexels.com/photos/4401538/pexels-photo-4401538.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Vacuuming a fabric chair during upholstery cleaning"><div class="card-body"><h3>Upholstery Cleaning</h3><p>Clean furniture, longer life. Sofas, chairs and other upholstered furniture, priced by the furniture, not by bedrooms.</p><a class="learn" href="upholstery-cleaning.html">Learn more <span class="dot">&rarr;</span></a></div></article>'
-   '<article class="card"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&q=80&auto=format&fit=crop" alt="Clean empty bedroom ready for moving in, Ibadan"><div class="card-body"><h3>Move-in / Move-out Cleaning</h3><p>Moving into a new place, or handing one back? We clean it properly before or after the move.</p><a class="learn" href="move-in-move-out.html">Learn more <span class="dot">&rarr;</span></a></div></article>'
+   '<article class="card"><img src="https://images.pexels.com/photos/4401538/pexels-photo-4401538.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Vacuuming a fabric chair during upholstery cleaning"><div class="card-body"><h3>Upholstery Cleaning</h3><p>Clean furniture, longer life. Sofas, chairs and other upholstered furniture, priced by the furniture, not by bedrooms.</p><a class="learn" href="/upholstery-cleaning">Learn more <span class="dot">&rarr;</span></a></div></article>'
+   '<article class="card"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&q=80&auto=format&fit=crop" alt="Clean empty bedroom ready for moving in, Ibadan"><div class="card-body"><h3>Move-in / Move-out Cleaning</h3><p>Moving into a new place, or handing one back? We clean it properly before or after the move.</p><a class="learn" href="/move-in-move-out">Learn more <span class="dot">&rarr;</span></a></div></article>'
    '</div></div></section>'
  + why_section() + how_section()
  + areas_section()
@@ -231,17 +232,17 @@ services_body = (
  page_hero("", "Our Cleaning<br><span class=\"lime\">Services</span>",
    "Professional cleaning solutions for your home, office and more.",
    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80&auto=format&fit=crop", "Clean living room with a grey sofa in Ibadan",
-   '<a href="index.html">Home</a> &gt; <span class="current">Services</span>')
+   '<a href="/">Home</a> &gt; <span class="current">Services</span>')
  + '<section class="section"><div class="container"><div class="grid-3">'
- + svc_card("https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80&auto=format&fit=crop","Clean living room after home cleaning","Home Cleaning","A fresh, spotless home for you and your family. Regular cleaning, priced by property size.","home-cleaning.html")
- + svc_card("https://images.pexels.com/photos/10567271/pexels-photo-10567271.jpeg?auto=compress&cs=tinysrgb&w=1200","A cleaner spraying and wiping an office desk","Office Cleaning","A healthier workspace for greater productivity. Priced by quotation.","office-cleaning.html")
- + svc_card("https://images.pexels.com/photos/6197108/pexels-photo-6197108.jpeg?auto=compress&cs=tinysrgb&w=1200","Cleaners deep cleaning a home together","Deep Cleaning","A deeper level of clean for lasting freshness.","deep-cleaning.html")
+ + svc_card("https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80&auto=format&fit=crop","Clean living room after home cleaning","Home Cleaning","A fresh, spotless home for you and your family. Regular cleaning, priced by property size.","/home-cleaning")
+ + svc_card("https://images.pexels.com/photos/10567271/pexels-photo-10567271.jpeg?auto=compress&cs=tinysrgb&w=1200","A cleaner spraying and wiping an office desk","Office Cleaning","A healthier workspace for greater productivity. Priced by quotation.","/office-cleaning")
+ + svc_card("https://images.pexels.com/photos/6197108/pexels-photo-6197108.jpeg?auto=compress&cs=tinysrgb&w=1200","Cleaners deep cleaning a home together","Deep Cleaning","A deeper level of clean for lasting freshness.","/deep-cleaning")
  + '</div><div class="grid-3" style="margin-top:1.4rem">'
- + svc_card("https://images.pexels.com/photos/4401538/pexels-photo-4401538.jpeg?auto=compress&cs=tinysrgb&w=1200","Vacuuming a fabric chair during upholstery cleaning","Upholstery Cleaning","Clean furniture, longer life. Priced by your furniture, by quote.","upholstery-cleaning.html")
- + svc_card("https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&q=80&auto=format&fit=crop","Empty clean bedroom ready to move into","Move-in / Move-out Cleaning","A proper clean before you move in, or after you move out. Priced by quote.","move-in-move-out.html")
- + '<div class="panel-green trusted-panel">' + icon('shield', 'trust-shield') + '<h3>Trusted. Professional. Reliable.</h3><p>With KLEEN AM!, you get more than a clean space. You get peace of mind.</p><p><a class="btn" href="booking.html">Book a Cleaning &rarr;</a></p></div>'
+ + svc_card("https://images.pexels.com/photos/4401538/pexels-photo-4401538.jpeg?auto=compress&cs=tinysrgb&w=1200","Vacuuming a fabric chair during upholstery cleaning","Upholstery Cleaning","Clean furniture, longer life. Priced by your furniture, by quote.","/upholstery-cleaning")
+ + svc_card("https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&q=80&auto=format&fit=crop","Empty clean bedroom ready to move into","Move-in / Move-out Cleaning","A proper clean before you move in, or after you move out. Priced by quote.","/move-in-move-out")
+ + '<div class="panel-green trusted-panel">' + icon('shield', 'trust-shield') + '<h3>Trusted. Professional. Reliable.</h3><p>With KLEEN AM!, you get more than a clean space. You get peace of mind.</p><p><a class="btn" href="/booking">Book a Cleaning &rarr;</a></p></div>'
  + '</div></div></section>'
- + '<section class="ready-band"><div class="container ready-band-inner"><div class="ready-text">' + icon('calendar', 'ready-ic') + '<div><h3>Ready to book a cleaning?</h3><p>Let&rsquo;s get your space looking its best.</p></div></div><a class="btn dark" href="booking.html">Book Now &rarr;</a></div></section>'
+ + '<section class="ready-band"><div class="container ready-band-inner"><div class="ready-text">' + icon('calendar', 'ready-ic') + '<div><h3>Ready to book a cleaning?</h3><p>Let&rsquo;s get your space looking its best.</p></div></div><a class="btn dark" href="/booking">Book Now &rarr;</a></div></section>'
 )
 write_page("services.html", "Cleaning Services in Ibadan | KLEEN AM! Home, Office, Deep & Sofa Cleaning",
  "All KLEEN AM! cleaning services in Ibadan: regular home cleaning, office cleaning, deep cleaning, upholstery cleaning and move-in / move-out cleaning.",
@@ -283,16 +284,16 @@ WHY_ICONS = {
 def svc_band(label, slug):
     if label == "Home Cleaning":
         return ('<section class="bottom-band"><div class="container bottom-band-inner"><div class="band-text">' + icon('shield', 'band-ic') + '<div><strong>Trusted. Professional. Reliable.</strong><p>With KLEEN AM!, you get more than a clean space. You get peace of mind.</p></div></div>'
-                '<a class="btn" href="booking.html?service=home">Book Now &rarr;</a></div></section>')
+                '<a class="btn" href="/booking?service=home">Book Now &rarr;</a></div></section>')
     if label == "Office Cleaning":
         return ('<section class="bottom-band"><div class="container bottom-band-inner"><div class="band-text">' + icon('shield', 'band-ic') + '<div><strong>Trusted. Professional. Reliable.</strong><p>A cleaner workspace for greater productivity.</p></div></div>'
-                '<a class="btn" href="booking.html?service=office">Book Now &rarr;</a></div></section>')
+                '<a class="btn" href="/booking?service=office">Book Now &rarr;</a></div></section>')
     taglines = {"Deep Cleaning": "A deeper clean. A healthier you.", "Upholstery Cleaning": "A cleaner home. A healthier you.", "Move-in / Move-out Cleaning": "A fresh start, in a clean space."}
     return ('<section class="bottom-band"><div class="container bottom-band-inner"><div class="band-text">' + icon('leaf', 'band-leaf') + '<p class="band-tagline">' + taglines.get(label, "A cleaner home. A healthier you.") + '</p></div>'
             '<a class="band-phone" href="tel:+2349079724891">' + icon('phone', 'inline-ic') + '+234 907 972 4891</a></div></section>')
 
 def service_page(fname, title, desc, canonical, label, h1, lead, img, alt, intro, included, pricing_html, faq, service_name, service_desc):
-    crumbs = '<a href="index.html">Home</a> &gt; <a href="services.html">Services</a> &gt; <span class="current">' + label + '</span>'
+    crumbs = '<a href="/">Home</a> &gt; <a href="/services">Services</a> &gt; <span class="current">' + label + '</span>'
     slug = fname.replace('.html','').replace('-cleaning','').replace('move-in-move-out','move')
     icons = SVC_ICONS.get(label)
     if icons:
@@ -301,7 +302,7 @@ def service_page(fname, title, desc, canonical, label, h1, lead, img, alt, intro
     else:
         checks = "".join(f"<li>{icon('check', 'tick')}<span>{x}</span></li>" for x in included)
         check_class = "check-list"
-    book_btn = ('<p><a class="btn" href="booking.html?service=' + slug + '">Book ' + label + ' &rarr;</a></p>') if label in ("Home Cleaning", "Office Cleaning") else ''
+    book_btn = ('<p><a class="btn" href="/booking?service=' + slug + '">Book ' + label + ' &rarr;</a></p>') if label in ("Home Cleaning", "Office Cleaning") else ''
     why_items = "".join(f"<li>{icon(WHY_ICONS.get(w, 'check'))}<span><strong>{w}</strong></span></li>" for w in SVC_WHY.get(label, SVC_WHY["Home Cleaning"]))
     body = (page_hero("", h1, lead, img, alt, crumbs)
       + '<section class="section"><div class="container"><div class="svc-body"><div>'
@@ -312,7 +313,7 @@ def service_page(fname, title, desc, canonical, label, h1, lead, img, alt, intro
       + '</div><div>' + SVC_CENTRE.get(label, "") + '</div>'
       + '<div><div class="panel-pale why-panel"><h3>Why Choose KLEEN AM!?</h3>'
       '<ul class="icon-list">' + why_items + '</ul>'
-      '<a class="btn dark" href="booking.html?service=' + slug + '">Book Now &rarr;</a></div></div></div></div></section>'
+      '<a class="btn dark" href="/booking?service=' + slug + '">Book Now &rarr;</a></div></div></div></div></section>'
       + '<section class="section tint"><div class="container"><div class="section-head"><p class="kicker">Pricing</p><h2>Pricing for ' + label.lower() + '</h2></div>'
       + pricing_html + '</div></section>'
       + faq_html(faq) + svc_band(label, slug))
@@ -352,7 +353,7 @@ service_page("office-cleaning.html",
  "https://images.pexels.com/photos/10567271/pexels-photo-10567271.jpeg?auto=compress&cs=tinysrgb&w=1200", "A cleaner spraying and wiping an office desk",
  "Our office cleaning service is designed to keep your workspace fresh, hygienic and professional. We handle the cleaning, so you can focus on what matters. Whether it is a small office, a shop or a larger workspace, we agree the scope and the price with you first.",
  ["Desks, surfaces and equipment","Bins and waste disposal","Floors and common areas","Restrooms and wash areas"],
- '<div class="panel-pale" style="border-radius:14px;padding:1.6rem"><h3>Custom quotation</h3><p>Office cleaning is priced by quotation, based on the size of your premises, how often you want cleaning, and what you need done. There is no fixed rate card for offices, because no two workspaces are the same.</p><p>Send a booking request with your premises type, approximate size and frequency, and we will confirm your quote before any work starts.</p><p><a class="btn dark" href="booking.html?service=office">Request an office quote &rarr;</a></p></div>',
+ '<div class="panel-pale" style="border-radius:14px;padding:1.6rem"><h3>Custom quotation</h3><p>Office cleaning is priced by quotation, based on the size of your premises, how often you want cleaning, and what you need done. There is no fixed rate card for offices, because no two workspaces are the same.</p><p>Send a booking request with your premises type, approximate size and frequency, and we will confirm your quote before any work starts.</p><p><a class="btn dark" href="/booking?service=office">Request an office quote &rarr;</a></p></div>',
  [("How much does office cleaning cost in Ibadan?", "Office cleaning is priced by custom quotation. It depends on the size of your premises, how often you want cleaning, and what is included. Send a booking request and we will confirm your quote before any work starts."),
   ("What does office cleaning include?", "Desks and work surfaces, floors, common areas, washrooms and waste disposal. Tell us if you need anything else and we will include it in the quote."),
   ("Can you clean our office after work hours?", "Tell us your preferred time when you book. We will confirm what is possible when we call you back."),
@@ -392,7 +393,7 @@ service_page("upholstery-cleaning.html",
  '<div class="form-row"><div><label for="uphThree">3-seaters</label><input type="number" id="uphThree" min="0" value="0"></div><div><label for="uphLarger">Larger / sectional sofas</label><input type="number" id="uphLarger" min="0" value="0"></div></div>'
  '<label for="uphOther">Other furniture (e.g. dining chairs, mattress)</label><input type="text" id="uphOther" placeholder="Describe any other upholstered furniture">'
  '<div class="calc-result" id="uphResult"><p>Add your furniture above to build your list.</p></div>'
- '<p style="margin-top:1rem"><a class="btn" href="booking.html?service=upholstery">Book with this furniture list &rarr;</a></p></div>',
+ '<p style="margin-top:1rem"><a class="btn" href="/booking?service=upholstery">Book with this furniture list &rarr;</a></p></div>',
  [("How do I book sofa cleaning in Ibadan?", "Use the booking page, choose Upholstery Cleaning, and list your sofas: how many single-seaters, 2-seaters, 3-seaters, larger or sectional sofas, and any other furniture. We will call or WhatsApp you to confirm your price."),
   ("How is upholstery cleaning priced?", "By the furniture, not by the size of your house. The price depends on how many seats and what type of furniture you have. There is no fixed published price, so we confirm your quote before the visit."),
   ("What is included in upholstery cleaning?", "Sofa and chair cleaning, mattress cleaning, stain removal and odour elimination."),
@@ -408,7 +409,7 @@ service_page("move-in-move-out.html",
  "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&q=80&auto=format&fit=crop", "A clean empty bedroom ready for moving in, Ibadan",
  "Moving is stressful enough without cleaning on top of it. Our move-in / move-out cleaning gives a new place a proper clean before you settle in, or leaves the place you are leaving in good shape. This is different from regular cleaning and from deep cleaning: it covers the whole empty space, including the areas you only see properly when the furniture is gone.",
  ["Full clean of the empty property","Kitchen and bathroom cleaning","Floors, walls and surfaces","Hard-to-reach areas","Ready for new occupants, or ready to hand back"],
- '<div class="panel-pale" style="border-radius:14px;padding:1.6rem"><h3>Price depends on your property</h3><p>Move-in / move-out cleaning is priced by property type and size. Tell us whether you are moving in or moving out, the property type, the number of bedrooms and the condition of the place, and we will confirm your price before we come. No payment is taken when you book.</p><p><a class="btn dark" href="booking.html?service=move">Request a move-in / move-out quote &rarr;</a></p></div>'
+ '<div class="panel-pale" style="border-radius:14px;padding:1.6rem"><h3>Price depends on your property</h3><p>Move-in / move-out cleaning is priced by property type and size. Tell us whether you are moving in or moving out, the property type, the number of bedrooms and the condition of the place, and we will confirm your price before we come. No payment is taken when you book.</p><p><a class="btn dark" href="/booking?service=move">Request a move-in / move-out quote &rarr;</a></p></div>'
  '<div class="note"><strong>How this is different:</strong> Regular cleaning is routine upkeep for a lived-in home. Deep cleaning is an intensive clean of a lived-in home. Move-in / move-out cleaning is a full clean of an empty property, before you move in or after you move out.</div>',
  [("How do I arrange move-out cleaning in Ibadan?", "Use the booking page, choose Move-in / Move-out Cleaning, select move-out, and tell us the property type, bedrooms and condition. We will call or WhatsApp you to confirm the price and the date."),
   ("What is the difference between move-out cleaning and deep cleaning?", "Deep cleaning is an intensive clean of a home you still live in. Move-in / move-out cleaning is a full clean of an empty property, including areas that are only reachable when the furniture is out."),
@@ -421,7 +422,7 @@ about_body = (
  page_hero("About KLEEN AM!", "A Cleaner Space.<br><span class=\"lime\">A Healthier You.</span>",
    "KLEEN AM! is a professional cleaning service committed to creating clean, fresh and healthy spaces for homes and businesses.",
    "https://images.pexels.com/photos/6197046/pexels-photo-6197046.jpeg?auto=compress&cs=tinysrgb&w=1200", "A woman in orange gloves wiping a table in a bright living room",
-   '<a href="index.html">Home</a> &gt; <span class="current">About</span>')
+   '<a href="/">Home</a> &gt; <span class="current">About</span>')
  + '<section class="section"><div class="container"><div class="about-grid"><div><p class="kicker">Our story</p><h2>Built on Trust,<br>Driven by Care.</h2>'
    '<p>KLEEN AM! was founded with a simple goal, to make professional cleaning accessible, reliable and stress-free. '
    'We understand the value of a clean space, and we are here to deliver that with excellence.</p>'
@@ -437,8 +438,8 @@ about_body = (
    '<li>' + icon('briefcase') + '<span><strong>Professionalism</strong>Always, in all we do.</span></li></ul></div></div></div></section>'
  + '<section class="about-band"><div class="container about-band-inner">' + icon('leaf', 'about-leaf') + '<div><h2>Cleaner Spaces.<br><span class=\"lime\">Greater Peace of Mind.</span></h2>'
    '<p>Whether at home or in the office, KLEEN AM! is your trusted partner for a cleaner, healthier environment.</p></div>'
-   '<a class="btn" href="booking.html">Book a Cleaning &rarr;</a>'
-   '<span class="about-band-logo"><img src="/api/email-image?img=icon" alt="" width="512" height="386"></span></div></section>'
+   '<a class="btn" href="/booking">Book a Cleaning &rarr;</a>'
+   '<span class="about-band-logo"><img src="/api/email-image?img=icon" alt="KLEEN AM! house and leaf logo" width="512" height="386"></span></div></section>'
  + '<section class="trust-strip"><div class="container trust-strip-inner"><span>' + icon('shield', 'inline-ic') + 'Trusted &amp; Professional</span><span>' + icon('leaf', 'inline-ic') + 'Eco-Friendly Products</span><span>' + icon('clock', 'inline-ic') + 'Flexible Scheduling</span><span>' + icon('pin', 'inline-ic') + 'Ibadan &amp; Beyond</span></div></section>'
 )
 write_page("about.html", "About KLEEN AM! | Cleaning Service in Ibadan, Oyo State",
@@ -450,7 +451,7 @@ contact_body = (
  page_hero("Get in touch", "We&rsquo;re Here<br><span class=\"lime\">to Help</span>",
    "Have a question, need a quote, or want to book a service? Reach out to us.",
    "https://images.pexels.com/photos/7513111/pexels-photo-7513111.jpeg?auto=compress&cs=tinysrgb&w=1200", "Rubber gloves, a cloth and a spray bottle on a table",
-   '<a href="index.html">Home</a> &gt; <span class="current">Contact</span>')
+   '<a href="/">Home</a> &gt; <span class="current">Contact</span>')
  + '<section class="section"><div class="container"><div class="grid-2"><div><h2>Contact Information</h2><p>Reach us through any of the channels below.</p>'
    '<ul class="icon-list"><li>' + icon('phone') + '<span><strong><a href="tel:+2349079724891">+234 907 972 4891</a></strong>Call or WhatsApp</span></li>'
    '<li>' + icon('mail') + '<span><strong><a href="mailto:contact@kleenam.name.ng">contact@kleenam.name.ng</a></strong>Send us an email</span></li>'
@@ -476,7 +477,7 @@ contact_body = (
    '</div></div></div></section>'
  + '<section class="map-band"><div class="container map-band-inner">'
    '<div class="map-card"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="190" fill="#dcefe4"/><path d="M0 60 H400 M0 120 H400 M80 0 V190 M200 0 V190 M320 0 V190" stroke="#ffffff" stroke-width="10" fill="none"/><path d="M0 90 H400 M140 0 V190 M260 0 V190" stroke="#ffffff" stroke-width="5" fill="none"/><rect x="30" y="30" width="40" height="24" fill="#b8dcc4"/><rect x="240" y="140" width="52" height="30" fill="#b8dcc4"/><circle cx="200" cy="95" r="14" fill="#0B5D3B"/><circle cx="200" cy="95" r="6" fill="#D9FF4F"/></svg><span class="map-pin">' + icon('pin', 'inline-ic') + 'Ibadan, Nigeria</span></div>'
-   '<div class="map-cta"><h2>Let&rsquo;s Keep<br><span class=\"lime\">Your Space Clean!</span></h2><p>Book a cleaning today and enjoy a fresher, healthier environment.</p><a class="btn" href="booking.html">Book a Cleaning &rarr;</a></div>'
+   '<div class="map-cta"><h2>Let&rsquo;s Keep<br><span class=\"lime\">Your Space Clean!</span></h2><p>Book a cleaning today and enjoy a fresher, healthier environment.</p><a class="btn" href="/booking">Book a Cleaning &rarr;</a></div>'
    '</div></section>'
 )
 write_page("contact.html", "Contact KLEEN AM! Cleaning Services in Ibadan | +234 907 972 4891",
@@ -488,7 +489,7 @@ booking_body = (
  page_hero('Book a cleaning', 'Let&rsquo;s Get<br><span class="lime">Your Space Clean!</span>',
    'Schedule your cleaning service in just a few clicks. Fast. Easy. Reliable.',
    'https://images.pexels.com/photos/6197046/pexels-photo-6197046.jpeg?auto=compress&cs=tinysrgb&w=1200', 'A woman in orange gloves wiping a table in a bright living room',
-   '<a href="index.html">Home</a> &gt; <span class="current">Booking</span>')
+   '<a href="/">Home</a> &gt; <span class="current">Booking</span>')
  + '<section class="booking-section"><div class="container"><div class="booking-card"><div class="booking-grid"><div class="booking-main"><div id="bookingFormWrap">'
    '<form id="bookingForm" novalidate>'
    '<h2 class="step-title">' + icon('list', 'step-ic') + '1. Select Service</h2><p class="step-sub">Choose the cleaning service you need.</p>'
@@ -527,7 +528,7 @@ booking_body = (
    '<p><strong>This request is received, not yet confirmed.</strong> KLEEN AM! will confirm by phone or WhatsApp. To speed things up, send your booking on WhatsApp now:</p>'
    '<p id="confEmailStatus"></p>'
    '<p style="margin-top:1rem"><a class="btn" id="confWhatsApp" href="#" target="_blank" rel="noopener">Send on WhatsApp</a> <a class="btn dark" id="confEmail" href="#">Send by Email</a></p>'
-   '<p style="margin-top:1rem"><a href="booking.html">Make another booking</a></p></div>'
+   '<p style="margin-top:1rem"><a href="/booking">Make another booking</a></p></div>'
    '</div><aside class="booking-aside"><div class="panel-pale booking-why"><h3>Why Book With KLEEN AM?</h3>'
    '<ul class="icon-list"><li>' + icon('shield') + '<span><strong>Trusted and Professional</strong>A team you can rely on.</span></li>'
    '<li>' + icon('leaf') + '<span><strong>Eco-Friendly Products</strong>Safe for your family and the environment.</span></li>'
