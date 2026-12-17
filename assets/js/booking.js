@@ -119,7 +119,7 @@ function collectDetails(service) {
 
 document.addEventListener('DOMContentLoaded', function () {
   var form = document.getElementById('bookingForm');
-  if (!form) return;
+  if (form) {
   /* Date: no past dates */
   var dateInput = document.getElementById('fDate');
   var today = new Date(); var iso = today.toISOString().slice(0, 10);
@@ -188,6 +188,8 @@ document.addEventListener('DOMContentLoaded', function () {
         formErr.classList.add('show'); ok = false;
       }
     }
+    var consentEl = document.getElementById('fConsent');
+    if (consentEl && !consentEl.checked) { showError(consentEl, 'Please tick the box so we can contact you about this booking.'); ok = false; }
     if (!ok) { formErr.textContent = formErr.textContent || 'Please fix the fields marked above and try again.'; if (!formErr.classList.contains('show')) formErr.classList.add('show'); formErr.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
 
     var submitBtn = document.getElementById('submitBooking');
@@ -241,6 +243,7 @@ document.addEventListener('DOMContentLoaded', function () {
       conf.scrollIntoView({ behavior: 'smooth' });
     });
   });
+  }
   /* Contact form (contact.html) */
   var cform = document.getElementById('contactForm');
   if (cform) {
@@ -249,8 +252,13 @@ document.addEventListener('DOMContentLoaded', function () {
       var name = document.getElementById('cName').value.trim();
       var email = document.getElementById('cEmail').value.trim();
       var msg = document.getElementById('cMessage').value.trim();
-      if (!name || !email || !msg || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        document.getElementById('contactError').style.display = 'block'; return;
+      var consentEl = document.getElementById('cConsent');
+      if (!name || !email || !msg || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (consentEl && !consentEl.checked)) {
+        var errEl = document.getElementById('contactError');
+        errEl.textContent = (consentEl && !consentEl.checked && name && email && msg)
+          ? 'Please tick the box so we can contact you about this enquiry.'
+          : 'Please fill in your name, a valid email and your message.';
+        errEl.style.display = 'block'; return;
       }
       var list = getBookings(); /* reuse local store for enquiries, flagged as enquiry */
       var enquiry = { reference: generateReference(), name: name, email: email, service: document.getElementById('cService').value, area: 'Enquiry (contact form)', date: '', time: '', details: 'Subject: ' + document.getElementById('cSubject').value.trim(), notes: msg, status: 'Received', created_at: new Date().toISOString(), source: 'contact-form' };

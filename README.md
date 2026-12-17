@@ -13,7 +13,7 @@ The idea was simple: a proper website for a local cleaning business, where someo
 
 ## What the site does
 
-- 10 pages: Home, Services, Home Cleaning, Office Cleaning, Deep Cleaning, Upholstery Cleaning, Move-in / Move-out Cleaning, About, Contact, and Booking. No separate pricing page, the price lives inside each service page, where it makes sense.
+- 11 pages: Home, Services, Home Cleaning, Office Cleaning, Deep Cleaning, Upholstery Cleaning, Move-in / Move-out Cleaning, About, Contact, Booking, and a Privacy page that explains in plain language what happens to your details when you book. No separate pricing page, the price lives inside each service page, where it makes sense.
 - A booking form that actually works. You pick your service, tell us about your space, pick a date and time, and send the request. The form only shows you the fields that matter for the service you picked, so sofa cleaning asks about your sofas, not your bedrooms.
 - Every booking gets its own reference, like `KLN-2026-XXXXXX`, and the customer gets a confirmation screen that says clearly: this is a request, not a confirmed appointment yet. KLEEN AM confirms by phone or WhatsApp. From that screen, the customer can also send the booking straight to WhatsApp or by email.
 - Price calculators on the Home Cleaning and Deep Cleaning pages, so people can see what a visit will cost before they book.
@@ -36,7 +36,7 @@ Only prices the owner has approved are shown on the site. If a price isn't appro
 
 - Plain HTML, CSS, and JavaScript. No framework, no build step to break.
 - The pages are generated from `build.py`, which holds the shared header, footer, and logo, so a change in one place shows up everywhere. Edit `build.py`, run `python3 build.py`, and the pages rebuild. Don't hand-edit the HTML files on their own, or your change will get overwritten next time it runs.
-- Fonts are Montserrat for headings and Nunito for body text. Colours are the KLEEN AM green `#0B5D3B` and lime `#D9FF4F`.
+- Fonts are Montserrat for headings, Nunito for body text, and Caveat for the script line in the footer. The fonts live inside the site's own CSS, so loading a page doesn't send visitor details off to Google Fonts. The booking and contact forms also ask for permission before we contact you, and there are no trackers or ad cookies anywhere on the site. Colours are the KLEEN AM green `#0B5D3B` and lime `#D9FF4F`.
 - Photos are stock photos for now, hosted on Pexels. When KLEEN AM has real photos of their own team at work, those should replace them, they'll match the brand far better than any stock photo can.
 - Clean URLs, so `/booking` works as well as `/booking.html`, plus a sitemap, `robots.txt`, and `llms.txt`, and structured data on every page so the business shows up properly in search and in AI answers.
 

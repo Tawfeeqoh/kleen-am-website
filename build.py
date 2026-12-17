@@ -67,7 +67,7 @@ def header(active):
 
 FOOTER = ('<footer class="site-footer"><div class="container"><div class="footer-row">'
  '<div class="footer-brand">' + logo() + '</div>'
- '<nav class="footer-nav" aria-label="Footer navigation"><a href="/">Home</a><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a></nav>'
+ '<nav class="footer-nav" aria-label="Footer navigation"><a href="/">Home</a><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav>'
  '<div class="footer-contact"><span class="footer-place">' + icon('pin', 'inline-ic') + 'Ibadan and beyond</span>'
  '<a class="footer-phone" href="tel:+2349079724891">' + icon('phone', 'inline-ic') + '+234 907 972 4891</a></div>'
  '<p class="script">Kleen Am... <span class="lime">because you deserve it.</span></p></div>'
@@ -149,9 +149,7 @@ def write_page(filename, title, desc, canonical, active, body, scripts="", extra
       '<meta property="og:image" content="https://kleenam.name.ng/api/email-image?img=og"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
       '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kleenam.name.ng/api/email-image?img=og">'
       '<meta name="geo.region" content="NG-OY"><meta name="geo.placename" content="Ibadan">'
-      '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-      '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">'
-      '<link rel="stylesheet" href="assets/css/style.css?v=20261214">'
+      '<link rel="stylesheet" href="assets/css/style.css?v=20261217">'
       '<link rel="icon" type="image/png" sizes="192x192" href="/api/email-image?img=favicon">'
       '<link rel="apple-touch-icon" sizes="180x180" href="/api/email-image?img=apple">'
       + jsonld_business(extra_jsonld) + '</head><body><a class="skip-link" href="#main">Skip to main content</a>'
@@ -470,6 +468,7 @@ contact_body = (
    '<label for="cSubject">Subject</label><input id="cSubject" name="subject">'
    '<label for="cMessage">Your Message</label><textarea id="cMessage" name="message" required></textarea>'
    '<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input id="cWebsite" name="website" tabindex="-1" autocomplete="off"></label></div>'
+   '<label class="consent" for="cConsent"><input id="cConsent" type="checkbox" required><span>I agree that KLEEN AM! can contact me about this enquiry by email, phone or WhatsApp, as explained in the <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.</span></label>'
    '<p class="form-error" id="contactError">Please fill in your name, a valid email and your message.</p>'
    '<p style="margin-top:1rem"><button class="btn dark" id="cSubmit" type="submit" style="width:100%;justify-content:center">Send Message &rarr;</button></p></form>'
    '<div class="confirm-box" id="contactConfirmation" style="display:none"><h3>Message received.</h3><p id="contactEmailStatus">Thank you, we have your message. To reach us faster, send it on WhatsApp or email as well:</p>'
@@ -518,6 +517,8 @@ booking_body = (
    '<h2 class="step-title">' + icon('chat', 'step-ic') + '4. Additional Notes</h2><p class="step-sub">Any special requests? (Optional)</p>'
    '<label for="fNotes">Additional notes (optional)</label><textarea id="fNotes" placeholder="e.g. focus on kitchen, pet-friendly, etc."></textarea>'
    '<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input id="fWebsite" name="website" tabindex="-1" autocomplete="off"></label></div>'
+   '<label class="consent" for="fConsent"><input id="fConsent" type="checkbox" required><span>I agree that KLEEN AM! can contact me about this booking by phone, WhatsApp and email, and I have read the <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.</span></label>'
+   '<p class="field-error" data-error-for="fConsent"></p>'
    '<p class="form-error" id="formError"></p>'
    '<p style="margin-top:1.2rem"><button class="btn dark" id="submitBooking" type="submit" style="width:100%;justify-content:center">Confirm Booking &rarr;</button></p>'
    '<div class="booking-trust"><span>' + icon('shield', 'inline-ic') + 'Trusted &amp; Professional</span><span>' + icon('leaf', 'inline-ic') + 'Eco-Friendly Products</span><span>' + icon('clock', 'inline-ic') + 'Flexible Scheduling</span><span>' + icon('star', 'inline-ic') + 'Satisfaction Guaranteed</span></div>'
@@ -549,6 +550,45 @@ write_page("booking.html", "Book a Cleaning in Ibadan | KLEEN AM! Booking",
  "Book a cleaning in Ibadan with KLEEN AM!: home, office, deep, upholstery or move-in / move-out cleaning. Choose your service, date and time, and we will confirm by phone or WhatsApp.",
  BASE + "/booking", "booking.html", booking_body,
  scripts='<script src="assets/js/supabase-config.js"></script><script src="assets/js/booking.js"></script>')
+
+# ---------------- PRIVACY ----------------
+privacy_body = (
+ page_hero("Privacy", "Your privacy,<br><span class=\"lime\">kept simple</span>",
+   "What we collect when you book or message us, why we collect it, and the choices you have. No long legal talk.",
+   "https://images.pexels.com/photos/7513111/pexels-photo-7513111.jpeg?auto=compress&cs=tinysrgb&w=1200", "Rubber gloves, a cloth and a spray bottle on a table",
+   '<a href="/">Home</a> &gt; <span class="current">Privacy</span>')
+ + '<section class="section"><div class="container"><div class="privacy-body">'
+   '<p class="updated">Last updated: 17 December 2026</p>'
+   '<p>KLEEN AM! Cleaning Services is a cleaning service in Ibadan, Oyo State, Nigeria. This page explains how we handle your personal information when you use kleenam.name.ng, in line with the Nigeria Data Protection Act 2023. We only collect what we need to arrange your cleaning. We do not sell your information, and we do not use it for advertising.</p>'
+   '<h2>What we collect</h2>'
+   '<p>When you send a booking request, we collect your name, phone number, email address, your area in Ibadan, the service you want, details about your property or furniture, your preferred date and time, and any notes you add. When you send a message through the contact form, we collect your name, email address, the service you are asking about, and your message.</p>'
+   '<p>That is all. We do not ask for payment details on this website, and no payment is taken when you book.</p>'
+   '<h2>Why we collect it</h2>'
+   '<ul><li>To confirm your booking and agree the price, date and time with you by phone or WhatsApp.</li>'
+   '<li>To send you a booking request email from bookings@kleenam.name.ng, so you have your booking reference in writing.</li>'
+   '<li>To reply to your enquiry if you message us.</li>'
+   '<li>To plan the visit itself, so the team knows where to come and what to clean.</li></ul>'
+   '<p>We contact you about your booking or enquiry only. We will not add you to a marketing list or send you promotional messages unless you ask us to.</p>'
+   '<h2>Who else handles your information</h2>'
+   '<p>A few services help this website run. Our website is hosted by Vercel. Booking and contact emails are sent through Resend. If you tap a WhatsApp button, your message goes through WhatsApp, under WhatsApp&rsquo;s own privacy terms. Some photos on this site load from Pexels. These providers may process basic technical information, like your IP address, on servers outside Nigeria, only so the page, email or message can reach you. We share your booking details with nobody else, except where the law requires it.</p>'
+   '<h2>Cookies and tracking</h2>'
+   '<p>This website does not use advertising cookies, analytics trackers, or session-recording tools like Hotjar. Our fonts are hosted on this website itself, so loading a page does not send your details to Google Fonts.</p>'
+   '<p>When you submit a booking or a message, a copy is saved in your own browser&rsquo;s local storage, on your device only. That is how the confirmation screen and your booking reference work. You can clear it at any time by clearing your browser&rsquo;s site data for kleenam.name.ng.</p>'
+   '<h2>How long we keep it</h2>'
+   '<p>We keep booking and enquiry details only for as long as we need them to arrange and complete your cleaning and to answer any follow-up questions. After that, we delete them, normally within 12 months of your last contact with us, unless we need to keep a record for a dispute or a legal reason. You can ask us to delete your details sooner, at any time.</p>'
+   '<h2>Children</h2>'
+   '<p>Cleaning bookings are for adults. If you are under 18, please ask a parent or guardian to book for you, so we have their permission to hold the booking details and contact them about the visit.</p>'
+   '<h2>Your rights</h2>'
+   '<p>Under the Nigeria Data Protection Act 2023, you can ask us to show you the personal information we hold about you, correct anything that is wrong, delete it, or stop using it. You can also withdraw your permission for us to contact you about a booking at any time, although that may mean we cannot complete the booking.</p>'
+   '<p>To use any of these rights, email <a href="mailto:contact@kleenam.name.ng">contact@kleenam.name.ng</a> or call or WhatsApp <a href="tel:+2349079724891">+234 907 972 4891</a>. If you are not happy with how we have handled your information, you can complain to the Nigeria Data Protection Commission at <a href="https://ndpc.gov.ng" target="_blank" rel="noopener">ndpc.gov.ng</a>.</p>'
+   '<h2>Changes to this page</h2>'
+   '<p>If how we handle your information changes, we will update this page and change the date at the top.</p>'
+   '<p style="margin-top:1.6rem"><a class="btn dark" href="/booking">Book a Cleaning &rarr;</a></p>'
+   '</div></div></section>'
+)
+write_page("privacy.html", "Privacy Policy | KLEEN AM! Cleaning Services in Ibadan",
+ "How KLEEN AM! Cleaning Services in Ibadan handles your personal information when you book a cleaning or send an enquiry, under the Nigeria Data Protection Act 2023.",
+ BASE + "/privacy", "privacy.html", privacy_body)
 
 print("pages done")
 
