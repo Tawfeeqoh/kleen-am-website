@@ -167,14 +167,14 @@ function detailsCard(title, reference, rows) {
     return '<td class="ka-col" valign="top" style="' + border + 'padding:4px 12px;">' + items + '</td>';
   }).join('');
   var pill = reference
-    ? '<td align="right" valign="middle" style="padding-left:10px;"><span class="ka-pill" style="display:inline-block;background:' + LIME + ';color:' + DGREEN +
+    ? '<td class="ka-pillcell" align="right" valign="middle" style="padding-left:10px;"><span class="ka-pill" style="display:inline-block;background:' + LIME + ';color:' + DGREEN +
       ';font-family:' + FONT + ';font-size:13px;font-weight:bold;padding:7px 14px;border-radius:999px;white-space:nowrap;">Booking #' +
       escapeHtml(reference) + '</span></td>'
     : '';
   return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + PALE +
     ';border-radius:16px;margin:18px 0 14px;"><tr><td style="padding:16px 16px 8px;">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' +
-    '<td width="38" valign="middle"><img src="' + IMG + 'icalendar" width="30" height="30" alt="" style="display:block;"></td>' +
+    '<td class="ka-cardicon" width="38" valign="middle"><img src="' + IMG + 'icalendar" width="30" height="30" alt="" style="display:block;"></td>' +
     '<td class="ka-cardtitle" valign="middle" style="font-family:' + FONT + ';font-size:19px;font-weight:bold;color:' + DGREEN + ';white-space:nowrap;">' +
     escapeHtml(title) + '</td>' + pill + '</tr></table></td></tr>' +
     '<tr><td style="padding:0 8px 8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;">' +
@@ -227,13 +227,24 @@ function brandedEmail(opts) {
     : '';
   return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<style>@media only screen and (max-width:620px){' +
-    '.ka-stack,.ka-col{display:block!important;width:auto!important;border-left:none!important;padding-right:12px!important;}' +
-    '.ka-stack{padding-bottom:12px!important;}' +
-    '.ka-hero{width:118px!important;}.ka-hero img{width:118px!important;}' +
+    /* No double columns on mobile: every section-level cell stacks full width. */
+    '.ka-stack,.ka-col,.ka-herotext,.ka-hero,.ka-checkcell,.ka-headline,.ka-cardicon,.ka-cardtitle,.ka-pillcell,.ka-leaves,.ka-thanks,.ka-social,.ka-baricon,.ka-barslogan,.ka-barsite{display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;border-left:none!important;}' +
+    '.ka-stack{padding-right:0!important;padding-bottom:12px!important;}' +
+    '.ka-col{padding:4px 12px!important;}' +
+    '.ka-herotext{padding-right:0!important;}' +
+    '.ka-hero{padding-top:16px!important;text-align:left!important;}.ka-hero img{width:100%!important;max-width:100%!important;height:auto!important;}' +
+    '.ka-checkcell{padding-right:0!important;padding-bottom:10px!important;}' +
     '.ka-check{width:64px!important;height:64px!important;}' +
     '.ka-headline{font-size:26px!important;}' +
     '.ka-hdr-d{display:none!important;}.ka-hdr-m{display:block!important;}' +
-    '.ka-pad{padding-left:16px!important;padding-right:16px!important;}.ka-wrap{width:100%!important;}.ka-heropad{padding-left:16px!important;}.ka-pill{font-size:10px!important;padding:6px 9px!important;}.ka-cardtitle{font-size:15px!important;}.ka-leaves{width:48px!important;}.ka-leaves img{width:44px!important;}.ka-social img{width:22px!important;height:22px!important;}' +
+    '.ka-pad{padding-left:16px!important;padding-right:16px!important;}.ka-wrap{width:100%!important;}.ka-heropad{padding-left:16px!important;padding-right:16px!important;}' +
+    '.ka-cardicon{padding-bottom:6px!important;}.ka-cardtitle{font-size:17px!important;white-space:normal!important;}' +
+    '.ka-pillcell{text-align:left!important;padding-left:0!important;padding-top:8px!important;}.ka-pill{font-size:12px!important;padding:7px 12px!important;}' +
+    '.ka-leaves{padding-bottom:8px!important;}.ka-leaves img{width:56px!important;}' +
+    '.ka-thanks{padding-bottom:12px!important;}' +
+    '.ka-social{text-align:left!important;white-space:normal!important;}.ka-social img{width:26px!important;height:26px!important;}' +
+    '.ka-baricon{padding-bottom:6px!important;}.ka-barslogan{padding-bottom:4px!important;}' +
+    '.ka-barsite{text-align:left!important;padding-left:0!important;}' +
     '}</style></head>' +
     '<body style="margin:0;padding:0;background:#E8ECEB;">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E8ECEB;"><tr><td align="center" style="padding:18px 10px;">' +
@@ -245,9 +256,9 @@ function brandedEmail(opts) {
     '</td></tr>' +
     /* headline + hero photo with lime swoosh */
     '<tr><td style="padding:6px 0 0 24px;" class="ka-heropad">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td valign="top" style="padding-right:6px;">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="ka-herotext" valign="top" style="padding-right:6px;">' +
     '<table role="presentation" cellpadding="0" cellspacing="0"><tr>' +
-    '<td valign="middle" style="padding-right:14px;"><img class="ka-check" src="' + IMG + 'check" width="92" height="92" alt="" style="display:block;"></td>' +
+    '<td class="ka-checkcell" valign="middle" style="padding-right:14px;"><img class="ka-check" src="' + IMG + 'check" width="92" height="92" alt="" style="display:block;"></td>' +
     '<td valign="middle" class="ka-headline" style="font-family:' + FONT + ';font-size:36px;line-height:1.12;font-weight:bold;color:' + DGREEN + ';">' +
     escapeHtml(opts.headline) + '</td></tr></table>' +
     '<div style="font-family:' + BODY_FONT + ';font-size:15px;line-height:1.65;color:' + INK + ';padding-top:16px;">' + opts.introHtml + '</div>' +
@@ -258,7 +269,7 @@ function brandedEmail(opts) {
     '<tr><td style="background:' + DGREEN + ';padding:6px 24px 20px;" class="ka-pad">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' +
     '<td class="ka-leaves" width="86" valign="middle"><img src="' + IMG + 'leaves" width="78" alt="" style="display:block;"></td>' +
-    '<td valign="middle">' +
+    '<td class="ka-thanks" valign="middle">' +
     '<div style="font-family:' + FONT + ';font-size:17px;font-weight:bold;font-style:italic;color:#ffffff;">Thank you for trusting KLEEN AM!</div>' +
     '<div style="font-family:' + BODY_FONT + ';font-size:13px;color:#ffffff;padding-top:5px;">The KLEEN AM! Team &middot; We clean am. You enjoy am.</div></td>' +
     '<td class="ka-social" align="right" valign="middle" style="white-space:nowrap;">' +
@@ -268,9 +279,9 @@ function brandedEmail(opts) {
     /* lime bottom bar */
     '<tr><td style="background:' + LIME + ';padding:13px 24px;" class="ka-pad">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' +
-    '<td width="34" valign="middle"><img src="' + IMG + 'ileaf" width="26" height="26" alt="" style="display:block;"></td>' +
-    '<td valign="middle" style="font-family:' + BODY_FONT + ';font-size:13px;font-weight:bold;color:' + DGREEN + ';">Cleaner Spaces. Greater Peace of Mind.</td>' +
-    '<td align="right" valign="middle" style="border-left:1px solid ' + DGREEN + ';padding-left:16px;"><a href="https://kleenam.name.ng" style="font-family:' + BODY_FONT + ';font-size:13px;font-weight:bold;color:' + DGREEN +
+    '<td class="ka-baricon" width="34" valign="middle"><img src="' + IMG + 'ileaf" width="26" height="26" alt="" style="display:block;"></td>' +
+    '<td class="ka-barslogan" valign="middle" style="font-family:' + BODY_FONT + ';font-size:13px;font-weight:bold;color:' + DGREEN + ';">Cleaner Spaces. Greater Peace of Mind.</td>' +
+    '<td class="ka-barsite" align="right" valign="middle" style="border-left:1px solid ' + DGREEN + ';padding-left:16px;"><a href="https://kleenam.name.ng" style="font-family:' + BODY_FONT + ';font-size:13px;font-weight:bold;color:' + DGREEN +
     ';text-decoration:none;">kleenam.name.ng</a></td></tr></table></td></tr>' +
     '</table></td></tr></table></body></html>';
 }
