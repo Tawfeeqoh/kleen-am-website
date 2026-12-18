@@ -1,1 +1,38 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","cleanUrls":true,"headers":[{"headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}],"source":"/(.*)"}],"trailingSlash":false}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "headers": [
+    {
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ],
+      "source": "/(.*)"
+    }
+  ],
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/favicon.ico",
+      "destination": "/api/favicon?f=ico"
+    },
+    {
+      "source": "/favicon-192.png",
+      "destination": "/api/favicon?f=192"
+    },
+    {
+      "source": "/favicon-512.png",
+      "destination": "/api/favicon?f=512"
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": "/api/favicon?f=apple"
+    }
+  ]
+}

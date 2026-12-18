@@ -150,8 +150,10 @@ def write_page(filename, title, desc, canonical, active, body, scripts="", extra
       '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kleenam.name.ng/api/email-image?img=og">'
       '<meta name="geo.region" content="NG-OY"><meta name="geo.placename" content="Ibadan">'
       '<link rel="stylesheet" href="assets/css/style.css?v=20261217">'
-      '<link rel="icon" type="image/png" sizes="192x192" href="/api/email-image?img=favicon">'
-      '<link rel="apple-touch-icon" sizes="180x180" href="/api/email-image?img=apple">'
+      '<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">'
+      '<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">'
+      '<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">'
+      '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'
       + jsonld_business(extra_jsonld) + '</head><body><a class="skip-link" href="#main">Skip to main content</a>'
       + header(active) + '<main id="main">' + body + '</main>' + FOOTER + scripts + '</body></html>')
     with open(filename, 'w', encoding='utf-8') as f:
